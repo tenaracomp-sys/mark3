@@ -1,0 +1,1175 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsitektur UII | Program Studi Arsitektur</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --navy:#253E93;      /* wajib UII */
+  --deep:#14245E;      /* wajib UII */
+  --gold:#FFD000;      /* wajib UII */
+  --paper:#F5F6FA;
+  --line:#DDE2F0;
+  --ink:#111726;
+  --mut:#5A6273;
+  --mono:ui-monospace,"Cascadia Mono","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.disp{font-weight:800;letter-spacing:-.045em;line-height:.92}
+
+/* ============ pita atas ============ */
+.ticker{background:var(--gold);color:#221c00;overflow:hidden;border-bottom:2px solid var(--deep)}
+.ticker div{display:flex;gap:0;white-space:nowrap;animation:slide 34s linear infinite;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.ticker span{padding:7px 0 7px 26px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ kepala ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(20,36,94,.97);color:#fff;backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:15px}
+.logo i{width:30px;height:30px;background:var(--gold);color:var(--deep);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px;border-radius:2px}
+.logo small{display:block;font-weight:400;font-size:10.5px;letter-spacing:.04em;color:#9fb0e0;line-height:1.2}
+nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;font-weight:600}
+nav a{color:#cfd8f3;padding:22px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{color:#fff;border-color:var(--gold)}
+.cta-top{background:var(--gold);color:#221c00;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:3px}
+.cta-top:hover{background:#fff}
+
+/* ============ hero ============ */
+.hero{background:var(--deep);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding-top:56px;padding-bottom:56px;align-items:start}
+.hero .mono{color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,6.2vw,86px);line-height:1.08;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:#fff;padding-bottom:.08em;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% .13em no-repeat}
+.hero p{margin-top:22px;font-size:17.5px;line-height:1.55;color:#dbe2fb;max-width:44ch}
+.hero .acts{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;padding:14px 22px;border-radius:3px;background:var(--gold);color:#221c00}
+.btn.line{background:#ffffff10;border:1.5px solid #ffffff85;color:#fff}
+.btn:hover{filter:brightness(1.06)}
+/* panel karya */
+.frame{position:relative;aspect-ratio:4/5;background:
+  radial-gradient(120% 100% at 20% 0%, #2c46a8 0%, #1a2c72 55%, #0f1c4d 100%);
+  border:1px solid #ffffff26;overflow:hidden}
+.frame::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);
+  background-size:34px 34px}
+.frame .g1{position:absolute;width:62%;height:46%;left:-8%;bottom:14%;background:#ffffff;opacity:.14;clip-path:polygon(0 100%,0 26%,58% 0,100% 62%,100% 100%)}
+.frame .g2{position:absolute;width:44%;height:44%;right:6%;top:9%;border:2px solid #ffffff9c;transform:rotate(-6deg)}
+.frame .tag{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--deep);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:6px 9px;z-index:3}
+.frame .idx{position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:10.5px;color:#c3cdf0;z-index:3}
+
+/* ============ tiga pertanyaan ============ */
+.ask{background:var(--navy);color:#fff}
+.ask .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff24;padding:0 26px}
+.ask a{background:var(--navy);padding:26px 24px 30px;display:block;transition:.18s}
+.ask a:hover{background:#2d4bb0}
+.ask b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:14px}
+.ask h3{font-size:22px;letter-spacing:-.03em;font-weight:800;line-height:1.15}
+.ask span{display:block;margin-top:8px;font-size:13px;color:#bcc8ef}
+
+/* ============ seksi umum ============ */
+section{padding:78px 0}
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+.shead .mono{color:var(--navy)}
+.shead h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.04em;font-weight:800;line-height:1.02}
+.shead p{font-size:14.5px;color:var(--mut);max-width:46ch;margin-left:auto}
+
+/* ============ empat pintu ============ */
+.tiles{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.tiles .big{grid-row:span 2;position:relative;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.t{background:var(--paper);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:.18s;border-radius:2px}
+.t:hover{transform:translateY(-3px)}
+.t .go,.tiles .big .go{font-family:var(--mono);font-size:11px;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}
+.t h3{font-size:20px;letter-spacing:-.03em;margin-bottom:6px;font-weight:800}
+.t p{font-size:13px;color:var(--mut);line-height:1.5}
+.tiles .big{background:var(--deep);color:#fff}
+.tiles .big h3{font-size:30px;line-height:1.02;letter-spacing:-.04em}
+.tiles .big p{color:#bcc8ef;font-size:14px;max-width:34ch}
+.tiles .big .go{color:var(--gold)}
+.t.gold{background:var(--gold);border-color:var(--gold);color:#221c00}
+.t.gold p{color:#4a3d00}
+.t.gold .go{color:#221c00}
+.t.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.t.dark p{color:#c3cdf0}
+.t.dark .go{color:var(--gold)}
+
+/* ============ angka ============ */
+.nums{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.n b{font-size:clamp(38px,4.6vw,60px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--deep);display:block}
+.n b sup{font-size:.42em;color:var(--navy);top:-.7em;position:relative;margin-left:2px}
+.n span{display:block;margin-top:10px;font-size:13px;color:var(--mut);line-height:1.4;max-width:22ch}
+
+/* ============ kabar asimetris ============ */
+.news{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.card{display:block;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fff;transition:.18s}
+.card:hover{box-shadow:0 12px 30px #14245e14}
+.card .ph{aspect-ratio:16/9;background:linear-gradient(135deg,#253E93,#14245E);position:relative;overflow:hidden}
+.card .ph.gold{background:linear-gradient(135deg,#ffd000,#f0b400)}
+.card .ph.grey{background:linear-gradient(135deg,#e8ebf4,#cfd6e8)}
+.card .ph i{position:absolute;inset:auto -10% -30% auto;width:70%;height:120%;background:#ffffff1f;clip-path:polygon(40% 0,100% 30%,100% 100%,0 100%)}
+.card .body{padding:20px 22px 24px}
+.card .body .mono{color:var(--navy);font-size:10.5px;margin-bottom:9px;display:block}
+.card h4{font-size:17.5px;line-height:1.24;letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
+.card p{font-size:13px;color:var(--mut);line-height:1.5}
+.news .lead .ph{aspect-ratio:21/9}
+.news .lead h4{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.035em;line-height:1.1}
+.news .col{display:grid;gap:18px}
+
+/* ============ studio / karya ============ */
+/* (posisi: CSS grid asimetris) */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:12px}
+.gal figure{position:relative;overflow:hidden;border-radius:2px;background:linear-gradient(150deg,#253E93,#14245E)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(2){grid-column:span 2;grid-row:span 1;background:linear-gradient(150deg,#ffd000,#ffb800)}
+.gal figure:nth-child(3){grid-row:span 1;background:linear-gradient(150deg,#4a63c4,#253E93)}
+.gal figure:nth-child(4){grid-row:span 1;background:linear-gradient(150deg,#b9c4dc,#8f9fbe)}
+.gal figure:nth-child(4)::before{background:
+   linear-gradient(#ffffff2e 1px,transparent 1px),linear-gradient(90deg,#ffffff2e 1px,transparent 1px);background-size:26px 26px}
+.gal figure::before{content:"";position:absolute;inset:0;background:
+   linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:26px 26px}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:#fff;z-index:2;text-transform:uppercase}
+.gal figure:nth-child(2) figcaption,.gal figure:nth-child(4) figcaption{color:#14245E}
+.gal .shape{position:absolute;right:-6%;bottom:-20%;width:58%;height:90%;background:#ffffff26;clip-path:polygon(0 60%,45% 0,100% 24%,100% 100%,0 100%)}
+
+/* ============ reels ============ */
+.reels{background:var(--deep);color:#fff}
+.reels .shead .mono{color:var(--gold)}
+.reels .shead h2{color:#fff}
+.reels .shead p{color:#a9b6e2}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reel{position:relative;aspect-ratio:9/16;background:linear-gradient(160deg,#2a45a4,#0e1a48);border:1px solid #ffffff26;overflow:hidden;border-radius:2px;cursor:pointer}
+.reel::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 42%,#ffffff1f,transparent 70%)}
+.reel .play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--deep);font-size:18px;z-index:2}
+.reel .cap{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.reel .cap b{display:block;font-size:14.5px;line-height:1.25;margin-bottom:5px}
+.reel .cap span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#b8c4ee;text-transform:uppercase}
+
+/* ============ FAQ ============ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.faq .mono{color:var(--navy);margin-bottom:12px}
+.faq h2{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.04em;line-height:1.02;margin-bottom:14px}
+.faq .note{font-size:13.5px;color:var(--mut);line-height:1.55;max-width:34ch}
+details{border-bottom:1px solid var(--line)}
+details summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-size:16.5px;font-weight:700;letter-spacing:-.02em;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:22px;font-weight:400;color:var(--navy)}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 20px 0;font-size:14.5px;line-height:1.6;color:var(--mut)}
+
+/* ============ pita ajakan ============ */
+.slam{background:var(--gold);color:#221c00}
+.slam .wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center;padding-top:58px;padding-bottom:58px}
+.slam h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:.92;font-weight:800}
+.slam .btn{background:var(--deep);color:#fff;justify-self:end;padding:16px 26px}
+.slam .mono{margin-bottom:14px}
+
+/* ============ kaki ============ */
+footer{background:var(--deep);color:#a9b6e2;padding:56px 0 30px;font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
+footer h5{color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+footer a{display:block;padding:5px 0;color:#a9b6e2}
+footer a:hover{color:#fff}
+.wordmark{font-size:clamp(48px,11vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.8;color:#ffffff10;margin-top:44px;user-select:none}
+.legal{border-top:1px solid #ffffff1f;margin-top:22px;padding-top:16px;display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:#8895bf;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
+
+/* ============ halaman kedua: penerimaan ============ */
+.phead{background:var(--deep);color:#fff;padding:52px 0 44px}
+.phead .mono{color:var(--gold);margin-bottom:14px}
+.phead h1{font-size:clamp(30px,4.4vw,56px);letter-spacing:-.045em;line-height:1;font-weight:800}
+.phead p{margin-top:16px;color:#c3cdf0;font-size:15.5px;max-width:56ch;line-height:1.55}
+.legalbox{background:var(--gold);color:#221c00;padding:16px 20px;margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.legalbox div{font-size:12.5px;line-height:1.4}
+.legalbox b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:0 14px 12px;border-bottom:2px solid var(--deep)}
+tbody td{padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:var(--paper)}
+td .num{font-weight:800;letter-spacing:-.02em;font-size:17px}
+td .tagp{font-family:var(--mono);font-size:10px;letter-spacing:.08em;background:var(--paper);border:1px solid var(--line);padding:3px 7px;color:var(--navy);text-transform:uppercase}
+.right{text-align:right}
+
+/* ============ perkakas mock ============ */
+.mockbar{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;gap:7px;align-items:center;background:#0b1120;color:#c3cdf0;border-radius:6px;padding:9px 11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;box-shadow:0 10px 30px #0007}
+.mockbar button{background:#1a2440;border:1px solid #2c3a63;color:#c3cdf0;padding:6px 10px;border-radius:3px;font-family:inherit;font-size:10.5px;letter-spacing:.06em;cursor:pointer;text-transform:uppercase}
+.mockbar button[aria-pressed=true]{background:var(--gold);color:#221c00;border-color:var(--gold)}
+.avia{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:#0b6b3a;background:#e4f5ea;border:1px dashed #0b6b3a80;padding:3px 8px;margin-bottom:14px;width:fit-content}
+body.labels .avia{display:block}
+body.shot .mockbar{display:none}
+body.shot .ticker div{animation:none}
+.page{display:none}.page.on{display:block}
+
+@media(max-width:960px){
+  nav{display:none}
+  .hero .wrap,.tiles,.news,.faq,.slam .wrap,.nums .wrap,footer .cols,.legalbox{grid-template-columns:1fr}
+  .ask .wrap,.r3,.gal{grid-template-columns:1fr}
+  .gal{grid-auto-rows:180px}
+  .gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .tiles .big{grid-row:auto;min-height:240px}
+  .slam .btn{justify-self:start}
+  section{padding:56px 0}
+  .shead p{margin-left:0}
+}
+
+/* ===== submenu lima cabang ===== */
+nav{gap:26px}
+.mi{position:relative}
+.mi>a{display:inline-block;padding:6px 0}
+.sub{position:absolute;top:100%;left:0;margin-top:6px;min-width:250px;width:max-content;background:#fff;border:1px solid var(--line);
+  border-top:3px solid var(--gold);padding:8px 0;display:none;z-index:60;
+  box-shadow:0 18px 40px #14245e26}
+.mi:hover>.sub,.mi:focus-within>.sub{display:block}
+.sub a{display:block;padding:9px 16px;color:#1b1f2a!important;text-decoration:none!important;font-size:13px;
+  font-weight:500;border-bottom:0!important;letter-spacing:0;text-transform:none;white-space:nowrap}
+.sub a:hover{background:#f2f4fa;color:var(--navy)}
+.sub .grp{display:block;padding:11px 16px 3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:#8b93a8;font-weight:500}
+.sub .grp + a{padding-top:7px}
+/* ===== isi halaman turunan ===== */
+.cr{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#9fb0e0;margin-bottom:14px;text-transform:uppercase}
+.cr a{color:var(--gold);text-decoration:none;border-bottom:0}
+.leadp{max-width:74ch;font-size:16.5px;line-height:1.72;color:#2a3146;margin-bottom:18px}
+.pul{max-width:78ch;margin:0 0 22px;padding-left:0;list-style:none}
+.pul li{position:relative;padding-left:30px;margin-bottom:12px;font-size:15.5px;line-height:1.65;color:#2a3146}
+.pul li:before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--gold)}
+.pnote{max-width:78ch;background:#f2f4fa;border-left:3px solid var(--navy);padding:14px 18px;
+  font-size:13.5px;line-height:1.6;color:#3a4260;margin:22px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 24px}
+.lk{display:block;padding:18px 20px;border:1px solid var(--line);background:#fff;text-decoration:none;
+  transition:.15s;border-radius:2px}
+.lk:hover{border-color:var(--navy);transform:translateY(-2px)}
+.lk b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.01em;margin-bottom:5px}
+.lk span{font-size:13px;color:var(--mut);line-height:1.5}
+.pmeta{display:flex;flex-wrap:wrap;gap:10px 26px;border-top:1px solid var(--line);margin-top:34px;
+  padding-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+/* -------- penyaring cari pakar -------- */
+.pakar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.pakar input,.pakar select{font:inherit;font-size:14px;padding:13px 14px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:2px;width:100%}
+.hits{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hit{border:1px solid var(--line);padding:16px 18px;background:#fff;text-decoration:none;display:block}
+.hit:hover{border-color:var(--navy)}
+.hit b{display:block;font-size:15px;margin-bottom:4px}
+.hit .mono{font-size:10px;color:var(--mut)}
+.hit p{font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:900px){section table{display:block;overflow-x:auto;white-space:nowrap}.pakar{grid-template-columns:1fr}.sub{position:static;display:none;box-shadow:none;border:0;padding:0 0 6px 12px}}
+
+/* ===== v3: popup, bilah daftar, sosmed, ikon ID ===== */
+.pop{position:fixed;inset:0;background:#0b1120b8;display:grid;place-items:center;z-index:120;padding:20px}
+.pop[hidden]{display:none}
+.popbox{background:#fff;max-width:430px;padding:26px 26px 20px;position:relative;border-top:4px solid var(--gold);box-shadow:0 30px 80px #0006}
+.popbox h3{font-size:23px;margin:8px 0 10px;letter-spacing:-.03em;line-height:1.15}
+.popbox p{font-size:14px;color:#3a4260;line-height:1.6;margin-bottom:16px}
+.popx{position:absolute;top:6px;right:10px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#666}
+.popbox .later{display:block;margin-top:12px;background:none;border:0;color:#5a6480;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.dbar{position:fixed;left:0;right:0;bottom:0;z-index:110;background:#14245e;color:#fff;display:flex;
+  align-items:center;justify-content:center;gap:14px;padding:9px 16px;font-size:12.5px;box-shadow:0 -6px 24px #000a}
+.dbar .btn{background:var(--gold);color:#221c00;padding:7px 13px;font-size:11.5px}
+.dbar b{font-weight:600}
+body{padding-bottom:52px}
+.soc{display:flex;gap:11px;align-items:center;margin-left:auto;margin-right:18px}
+.soc a{color:#e8edff;display:grid;place-items:center;width:24px;height:24px}
+.soc a:hover{color:var(--gold)}
+.soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.ids{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
+.ids a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;
+  padding:8px 12px;text-decoration:none;font-size:12.5px;color:#2a3146}
+.ids a:hover{border-color:var(--navy)}
+.ids svg{width:15px;height:15px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round}
+.ids b{font-weight:700}
+.ids span{color:#7c86a3;font-size:11px}
+.pmbbtn{margin-top:10px}
+#penerimaan .links{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){#penerimaan .links{grid-template-columns:1fr}}
+@media(max-width:960px){.soc{margin-right:10px;gap:8px}.dbar{font-size:11.5px;gap:10px}}
+
+/* --- caption berputar di hero --- */
+.rot{display:grid;min-height:2.05em;margin-top:6px}
+.rot .rl{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.rot .rl.on{visibility:visible;transition:opacity .5s ease,transform .5s ease}
+.rot .rl.on{opacity:1;transform:none}
+.rotctl{display:flex;align-items:center;gap:12px;margin:16px 0 22px}
+.rotctl b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8f9dc6;font-weight:400}
+.rotctl button{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:#e8edff;background:none;border:1px solid #ffffff4d;padding:5px 10px;cursor:pointer}
+.rotctl button:hover{color:#fff;border-color:#fff9}
+.rotctl button[aria-pressed="true"]{background:var(--gold);color:#221c00;border-color:var(--gold)}
+.dots{display:flex;gap:6px}
+.dots span{width:26px;height:5px;background:#ffffff3d;cursor:pointer;display:block;font-size:0;line-height:0;color:transparent;overflow:hidden}
+.dots span.on{background:var(--gold)}
+.dots span:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.rot .rl{transition:none}}
+/* --- pintu kedua --- */
+.what{grid-column:1/-1;border:1px solid var(--line);padding:22px 24px 24px}
+.what .mono{color:var(--navy);display:block;margin-bottom:14px}
+.whatrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.whatrow a{display:block;border-left:2px solid var(--gold);padding-left:12px}
+.whatrow b{display:block;font-size:15px;letter-spacing:-.01em}
+.whatrow span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+@media(max-width:960px){.whatrow{grid-template-columns:1fr 1fr}}
+/* --- slider kabar --- */
+.slider{position:relative}
+.news{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.news::-webkit-scrollbar{display:none}
+.news .card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.news .card h4{font-size:19px}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.arrows button{width:38px;height:38px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.arrows button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* --- ruang untuk bilah lengket --- */
+body{padding-bottom:58px}
+/* --- pita kabar bisa dijeda, hormati reduced motion --- */
+.ticker:hover div{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+/* --- panel kendali mock tidak menimpa bilah daftar --- */
+.mockbar{bottom:70px}
+.rotctl b{color:#a9b6dc;font-size:10.5px}
+
+@media(max-width:960px){
+  header .wrap{flex-wrap:wrap;height:auto;min-height:66px;padding-top:8px;padding-bottom:8px;gap:14px}
+  header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;order:4;width:100%;
+    margin:0;padding:6px 0 10px;border-top:1px solid #ffffff1f}
+  header nav::-webkit-scrollbar{display:none}
+  header nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,#0000 100%);mask-image:linear-gradient(90deg,#000 82%,#0000 100%)}
+  header nav .mi{position:static;flex:0 0 auto}
+  header nav .mi>a{padding:6px 0;font-size:13.5px;border-bottom-width:2px;white-space:nowrap}
+  header nav .sub{display:none}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table thead,table tbody{display:table;width:100%;min-width:640px}
+}
+.dots span{padding:9px 0;height:23px;background-clip:content-box}
+/* huruf tidak terlalu tebal */
+.disp,.hero h1,.shead h2,.phead h1,.slam h2,.ask h3{font-weight:600;letter-spacing:-.026em}
+h3,h4,.t h3,.card h4,details summary,.lk b,.hit b{font-weight:600}
+nav{font-weight:500}
+.btn,.cta-top,.logo,.n b{font-weight:600}
+.logo{letter-spacing:-.01em}
+header nav .mi>a{white-space:nowrap}
+.news{scrollbar-width:none}
+.news::-webkit-scrollbar{display:none}
+/* kendali kalimat pembuka, dibuat senyap */
+.rotctl{margin:22px 0 0!important;gap:12px!important}
+.rotctl button{font-size:10.5px!important;letter-spacing:.11em;text-transform:uppercase;padding:5px 10px!important;
+  background:transparent!important;border:1px solid #ffffff38!important;color:#b9c6ea!important;border-radius:2px}
+.rotctl button:hover{border-color:var(--gold)!important;color:var(--gold)!important}
+.dots span{height:20px!important}
+
+html[lang="id"] .t-en{display:none!important}html[lang="en"] .t-id{display:none!important}
+header nav a{white-space:nowrap!important}
+@media (max-width:1079px){
+  header .wrap{display:grid;height:auto;gap:8px 12px;padding:8px 20px 4px;
+    grid-template-columns:1fr auto auto;
+    grid-template-areas:"logo lang cta" "nav nav nav"}
+  header .logo{grid-area:logo;min-width:0}
+  header .logo b{font-size:13.5px}
+  .langsw{grid-area:lang;margin:0}
+  header .btn{grid-area:cta;padding:9px 14px;font-size:13px}
+  header nav{grid-area:nav;width:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;
+    gap:18px;scrollbar-width:none;padding-bottom:2px}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{white-space:nowrap;padding:9px 0;border-bottom-width:2px}
+}
+
+.pop{position:fixed;inset:0;background:#0b1120b8;display:grid;place-items:center;z-index:120;padding:20px}
+.pop[hidden]{display:none}
+.popbox{background:#fff;max-width:430px;padding:26px 26px 20px;position:relative;border-top:4px solid var(--gold);box-shadow:0 30px 80px #0006}
+.popbox h3{font-size:23px;margin:8px 0 10px;letter-spacing:-.03em;line-height:1.15}
+.popbox p{font-size:14px;color:#3a4260;line-height:1.6;margin-bottom:16px}
+.popx{position:absolute;top:2px;right:4px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#666;padding:10px 12px}
+.popbox .later{display:block;margin-top:12px;background:none;border:0;color:#5a6480;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+.lang-wrap{display:none}.lang-wrap.on{display:block}
+.dots{display:flex;gap:7px;align-items:center}
+.dots span{display:block;width:16px;height:3px;background:#8c9ad2;opacity:.75;padding:0;border-radius:0}
+.dots span.on{background:#FFD000;opacity:1;width:22px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #7f8ec4}
+.btn.ghost:hover{background:#fff;color:var(--deep);border-color:#fff}
+.nofoto{display:grid;place-items:center;background:#e8ebf4;color:#8b93ab;font-family:var(--mono);font-size:10px;letter-spacing:.08em;flex:0 0 auto}
+.rotctl{margin-top:18px}
+
+.pcard img,.dcard img{filter:grayscale(1)}
+
+body{padding-bottom:0!important}
+html{background:#14245E}
+footer{padding:24px 0 16px}
+.cols{grid-template-columns:1.25fr .75fr 1.15fr;gap:18px 34px}
+footer .cols p{line-height:1.45!important;margin-top:5px!important}
+footer .cols p a{display:inline-block;line-height:1.5;padding:1px 0}
+footer .cols > div:nth-child(2) p a,footer .cols > div:nth-child(3) p a{display:block}
+footer .cols > div:nth-child(2) p,footer .cols > div:nth-child(3) p{columns:2;column-gap:26px}
+footer .cols > div:nth-child(2) p br,footer .cols > div:nth-child(3) p br{display:none}
+footer > .wrap > p{font-size:10.5px;margin-top:10px!important}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr 1fr;gap:16px 20px}footer .cols>div:first-child{grid-column:1/-1}footer .cols p{columns:1!important}footer{padding-bottom:22px}}
+.ucbody{padding:clamp(22px,3vw,38px)}
+.ucfig figcaption{padding:14px 18px;font-size:11.5px}
+.pdiv{border:0;border-top:1px solid var(--line,#d8dce8);margin:24px 0}
+.rot .rl{display:block;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.rot .rl.on{transition-delay:.15s,0s,0s}
+/* ===== tahap 1: komponen baru ===== */
+.stagebar{position:sticky;top:66px;z-index:45;background:var(--gold);color:#221c00;font-size:12px;text-align:center;padding:6px 12px;font-family:var(--mono);letter-spacing:.04em}
+.langsw{display:flex;gap:2px;margin-left:auto;margin-right:14px;border:1px solid #ffffff40}
+.langsw button{background:none;border:0;color:#c9d4f5;font:inherit;font-size:11.5px;letter-spacing:.06em;padding:5px 9px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:#fff;color:var(--deep);font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:10px 0 26px}
+.pcard{border:1px solid var(--line);background:#fff;padding:18px;display:flex;gap:16px;align-items:flex-start}
+.pcard img{width:96px;height:124px;object-fit:cover;object-position:top center;border:1px solid var(--line);flex:0 0 auto}
+.pcard .role{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.pcard h3{font-size:16px;line-height:1.25;letter-spacing:-.02em;margin-bottom:6px}
+.pcard a{font-size:12.5px;color:var(--navy);text-decoration:none;border-bottom:1px solid #c3cdf0}
+.pcard p{font-size:12px;color:var(--mut);line-height:1.5;margin-top:6px}
+.yearnote{font-size:11.5px;color:var(--mut);font-style:italic;margin:-4px 0 18px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 30px}
+.dcard{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.dcard img{width:100%;height:230px;background:#e8ebf4;object-fit:cover;object-position:top center}
+.dcard .in{padding:14px 15px 18px}
+.dcard h3{font-size:14.5px;line-height:1.3;letter-spacing:-.01em;margin-bottom:4px}
+.dcard .em{font-size:11.5px;color:var(--navy);text-decoration:none;border-bottom:1px solid #d7ddf0;display:inline-block;margin-bottom:8px}
+.dcard .ed{font-family:var(--mono);font-size:10.5px;color:#5a6480;line-height:1.5;margin-bottom:9px}
+.dcard p{font-size:12px;color:#3a4260;line-height:1.55}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.lab{border:1px solid var(--line);border-left:3px solid var(--navy);background:#fff;padding:20px}
+.lab .mono{color:var(--navy)}
+.lab h3{font-size:17px;letter-spacing:-.02em;margin:6px 0 8px}
+.lab p{font-size:13px;color:#3a4260;line-height:1.6}
+.newslist{display:grid;gap:0;border-top:1px solid var(--line)}
+.nrow{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.nrow:hover h3{color:var(--navy)}
+.nrow .d{font-family:var(--mono);font-size:11px;color:var(--mut);padding-top:3px}
+.nrow h3{font-size:16px;letter-spacing:-.02em;line-height:1.3;margin-bottom:5px}
+.nrow p{font-size:12.5px;color:#3a4260;line-height:1.5}
+.nrow .src{font-family:var(--mono);font-size:10px;color:#8b93a8;text-transform:uppercase;letter-spacing:.08em;margin-top:6px;display:block}
+.maint{min-height:52vh;display:grid;place-items:center;text-align:center;padding:60px 20px}
+.maint .box{max-width:520px}
+.maint .mono{color:var(--navy)}
+.maint h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.05}
+.maint p{color:var(--mut);font-size:14.5px;line-height:1.6;margin-bottom:18px}
+
+.soonbar{background:#f4f6fb;border-bottom:1px solid var(--line);font-size:12px}
+.soonbar .wrap{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 26px;scrollbar-width:none}
+.soonbar::-webkit-scrollbar,.soonbar .wrap::-webkit-scrollbar{display:none}
+.soonbar .sb-lab{color:#8a93ad;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;white-space:nowrap}
+.soonbar a{color:#2a3146;text-decoration:none;white-space:nowrap;padding:5px 10px;border:1px solid #d8dce8;border-radius:999px}
+.soonbar a:hover{border-color:var(--navy);background:#fff}
+.uc{display:grid;grid-template-columns:1.1fr .9fr;background:#0e1a48;color:#fff}
+.ucfig{margin:0;position:relative;min-height:320px}
+.ucfig img{width:100%;height:100%;object-fit:cover;display:block}
+.ucfig figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;font-size:12.5px;line-height:1.5;color:#fff;text-shadow:0 1px 2px #0b1330;background:linear-gradient(transparent 0%,#08102acc 55%,#08102af2 100%)}
+.ucbody{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:14px;align-items:flex-start}
+.ucbody .mono{color:#FFD000;letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.ucbody h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ucbody p{color:#c9d4f5;font-size:14.5px;line-height:1.65;margin:0;max-width:46ch}
+.ucgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.ucgrid a{display:block;padding:14px 16px;border:1px solid var(--line);color:#2a3146;text-decoration:none;font-size:13.5px;background:#fff}
+.ucgrid a:hover{border-color:var(--navy);background:#f7f9fd}
+@media (max-width:900px){.uc{grid-template-columns:1fr}.ucfig{min-height:0}.ucfig img{height:auto;min-height:200px;aspect-ratio:16/9;object-fit:cover}}
+.soonlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.soonlist a{font-size:12px;border:1px solid var(--line);padding:6px 10px;text-decoration:none;color:#2a3146}
+.soonlist a:hover{border-color:var(--navy)}
+@media(max-width:900px){
+ .pgrid,.labs,.dgrid{grid-template-columns:1fr}
+ .dcard img{height:260px}
+ .nrow{grid-template-columns:1fr;gap:4px}
+ .langsw{margin-left:auto;margin-right:8px}
+}
+
+body{padding-bottom:0!important}
+html{background:#14245E}
+footer{padding:22px 0 16px}
+footer .cols{grid-template-columns:230px minmax(0,1fr)!important;gap:8px 36px;align-items:start}
+footer .cols>div{min-width:0}
+footer .cols>div>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8f9bc0}
+footer .cols p{font-size:11.5px;line-height:1.65;margin-top:6px;color:#b9c3e2}
+footer .cols>div:first-child p{line-height:1.6}
+footer .cols>div:nth-child(2) p{line-height:2.05;columns:1!important;display:flex;flex-wrap:wrap;align-items:baseline}
+footer .cols>div:nth-child(2) p a{display:inline;color:#cfd7ee;text-decoration:none;padding:0 0 0 0}
+footer .cols>div:nth-child(2) p a:hover{color:#FFD000}
+footer .cols>div:nth-child(2) p a{white-space:nowrap}
+footer .cols>div:nth-child(2) p a:not(:last-child):after{content:"·";margin:0 .5em;color:#7d8ab8}
+footer .cp{font-size:10.5px!important;margin-top:12px!important;color:#8f9bc0}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr;gap:14px}footer .cols>div:nth-child(2) p{line-height:1.95}}
+
+@media (max-width:1079px){
+  .mi{display:flex;align-items:center;gap:18px}
+  .mi>a:after{display:none}
+  .mi .sub{position:static;display:flex;gap:18px;min-width:0;background:none;border:0;box-shadow:none;padding:0}
+  .mi .sub a{padding:9px 0;font-size:13px}
+}
+
+@media (min-width:901px){.uc{min-height:calc(100vh - 268px)}}
+
+@media (min-width:1080px){
+  .mi{position:relative}
+  .mi>a{display:inline-flex;align-items:center;gap:5px}
+  .mi>a:after{content:"";width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid currentColor;opacity:.7}
+  .mi .sub{position:absolute;left:0;top:calc(100% + 12px);min-width:216px;background:#fff;
+    border:1px solid #d9deec;box-shadow:0 26px 54px #0b133048;padding:6px;display:none;z-index:80}
+  .mi .sub a{display:block;padding:8px 10px;font-size:12.5px;color:#14245E;text-decoration:none;white-space:nowrap}
+  .mi .sub a:hover{background:#f2f5fc;color:#0b1330}
+  .mi:hover .sub,.mi:focus-within .sub{display:block}
+}
+
+@media (min-width:1080px){
+  header nav{align-items:stretch}
+  header .mi{display:flex;align-items:stretch}
+  header .mi>a{display:flex;align-items:center;gap:5px;padding:22px 0;line-height:normal}
+}
+</style></head><body><header><div class="wrap">
+  <a class="logo" href="#beranda" data-go="beranda"><i>A</i><b>ARSITEKTUR UII</b></a>
+  <nav><a href="#beranda" data-go="beranda"><span class="t-id">Beranda</span><span class="t-en">Home</span></a><a href="#pimpinan" data-go="pimpinan"><span class="t-id">Pimpinan</span><span class="t-en">Leadership</span></a><a href="#dosen" data-go="dosen"><span class="t-id">Dosen</span><span class="t-en">Faculty</span></a><div class="mi"><a href="#laboratorium" data-go="laboratorium"><span class="t-id">Laboratorium</span><span class="t-en">Laboratories</span></a><div class="sub"><a href="#fasilitas" data-go="fasilitas"><span class="t-id">Fasilitas</span><span class="t-en">Facilities</span></a><a href="#riset" data-go="riset"><span class="t-id">Riset dan publikasi</span><span class="t-en">Research and publications</span></a><a href="#kerjasama" data-go="kerjasama"><span class="t-id">Kerja sama</span><span class="t-en">Partnerships</span></a></div></div><div class="mi"><a href="#akademik" data-go="akademik"><span class="t-id">Akademik</span><span class="t-en">Academic</span></a><div class="sub"><a href="#layanan-studio" data-go="layanan-studio"><span class="t-id">Layanan Studio</span><span class="t-en">Studio services</span></a><a href="#kurikulum" data-go="kurikulum"><span class="t-id">Kurikulum dan SKS</span><span class="t-en">Curriculum and credits</span></a><a href="#layanan-mahasiswa" data-go="layanan-mahasiswa"><span class="t-id">Layanan mahasiswa</span><span class="t-en">Student services</span></a><a href="#beasiswa" data-go="beasiswa"><span class="t-id">Beasiswa</span><span class="t-en">Scholarships</span></a></div></div><div class="mi"><a href="#tentang" data-go="tentang"><span class="t-id">Tentang</span><span class="t-en">About</span></a><div class="sub"><a href="#akreditasi" data-go="akreditasi"><span class="t-id">Akreditasi</span><span class="t-en">Accreditation</span></a><a href="#alumni" data-go="alumni"><span class="t-id">Alumni</span><span class="t-en">Alumni</span></a></div></div><a href="#kabar" data-go="kabar"><span class="t-id">Kabar</span><span class="t-en">News</span></a><a href="#kontak" data-go="kontak"><span class="t-id">Kontak</span><span class="t-en">Contact</span></a></nav>
+  <div class="langsw" role="group" aria-label="Bahasa / Language">
+    <button data-l="id" aria-pressed="true">ID</button><button data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener"><span class="t-id">Daftar</span><span class="t-en">Enroll</span></a>
+</div></header>
+<div class="lang-wrap" id="lang-id"><main class="page on" data-p="beranda">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="mono">Program Studi Arsitektur, Fakultas Teknik Desain Inovasi</div>
+    <h1 class="disp" style="font-size:clamp(34px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 10px">
+      <span class="rot"><span class="rl on">Rancang ruang yang dipakai orang setiap hari.</span><span class="rl">Belajar arsitektur dari sketsa pertama sampai karya.</span><span class="rl">Baca kota, lalu ubah jadi rancangan.</span><span class="rl">Studio, laboratorium, dan dosen praktisi menanti Anda.</span><span class="rl">Mulai dari sarjana, lanjutkan sampai profesi arsitek.</span><span class="rl">Kerjakan proyek nyata sejak semester awal.</span><span class="rl">Tiga jalur studi, satu tujuan profesi.</span><span class="rl">Karya mahasiswa lahir dari masalah nyata di lapangan.</span><span class="rl">Kunjungi studio kami dan lihat cara kerja mahasiswa.</span><span class="rl">Pendaftaran dibuka. Ambil langkah pertama di sini.</span></span></h1>
+    <p style="max-width:52ch;margin:18px 0 24px;font-size:15.5px;line-height:1.65;color:#e2e9ff">
+      Program studi arsitektur dengan pendidikan sarjana, profesi, dan magister, di kampus Kaliurang, Sleman.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Daftar sekarang</a>
+    <a class="btn ghost" href="#tentang" data-go="tentang" style="margin-left:8px">Kenali prodi</a>
+    <div class="rotctl"><div class="dots"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div></div>
+  </div>
+  <div class="frame"><div class="g2"></div><div class="g1"></div>
+    <div class="idx">STUDIO 01 / 2026</div><div class="tag">Slot foto · karya studio</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="mono">Tiga pintu masuk</span><h2>Mulai dari mana</h2></div>
+  <div class="tiles">
+    <a class="t big" href="https://pmb.uii.ac.id" target="_blank" rel="noopener"><div><h3>Calon mahasiswa</h3><p>Jalur, jadwal, dan syarat masuk</p></div><div class="go">Buka portal penerimaan →</div></a>
+    <a class="t" href="#pimpinan" data-go="pimpinan"><div><h3>Pimpinan dan dosen</h3><p>Siapa yang mengajar dan membimbing</p></div><div class="go">Lihat →</div></a>
+    <a class="t gold" href="#laboratorium" data-go="laboratorium"><div><h3>Studio dan laboratorium</h3><p>Tempat kerja mahasiswa sehari-hari</p></div><div class="go">Lihat →</div></a>
+  </div>
+</div></section>
+
+<section style="background:var(--paper)"><div class="wrap">
+  <div class="shead"><span class="mono">Aktivitas studi</span><h2>Kerja mahasiswa tidak berhenti di kelas</h2>
+  <p>Yang terjadi di studio, di lapangan, dan di panggung.</p></div>
+  <div class="news"><a class="card" href="https://ftdi.uii.ac.id/blog/ftdi-uii-raih-gold-gerakan-genting/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-28</span><h3>FTDI UII Raih Gold dalam Gerakan GENTING</h3>
+      <p>Penghargaan predikat Gold sebagai mitra perguruan tinggi dalam Gerakan Orang Tua Asuh Cegah Stunting.</p></div></a><a class="card" href="https://ftdi.uii.ac.id/blog/inbound-student-mobility-ftdi-uii-rotterdam-2026/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-22</span><h3>Inbound Student Mobility 2026 bersama Universitas Rotterdam</h3>
+      <p>Mahasiswa Rotterdam mempelajari infrastruktur, arsitektur, dan budaya Yogyakarta bersama mahasiswa dan dosen arsitektur.</p></div></a><a class="card" href="https://ftdi.uii.ac.id/blog/sekar-berpuisi-2026-arsitektur-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-14</span><h3>Sekar Berpuisi 2026 di Ledok Sambi</h3>
+      <p>Mahasiswa arsitektur menggelar puisi dan eksplorasi seni di alam Ledok Sambi, Sleman.</p></div></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="mono">Kabar terbaru</span><h2>Kabar program studi</h2>
+  <a href="#kabar" data-go="kabar" style="margin-left:auto;font-size:13px;color:var(--navy)">Semua kabar →</a></div>
+</div></section>
+</main><main class="page" data-p="pimpinan"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Pimpinan</div>
+  <h1 class="disp">Pimpinan program studi</h1>
+  <p>Delapan jabatan periode 2026–2030, terdiri dari empat pimpinan program studi dan empat kepala laboratorium. Susunan mengikuti laman Pimpinan Fakultas 2026 dan halaman Pimpinan serta Manajemen UII.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="pgrid"><article class="pcard"><img src="foto/01_assoc-prof-arif-budi-sholihah.jpg" alt="Arif Budi Sholihah, S.T., M.Sc., Ph.D."><div>
+          <div class="role">Ketua Program Studi Arsitektur Program Sarjana</div><h3>Arif Budi Sholihah, S.T., M.Sc., Ph.D.</h3>
+          <a href="mailto:arif.sholihah@uii.ac.id">arif.sholihah@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Gadjah Mada (S.T.) · Universiti Teknologi Malaysia (M.Sc.) · University of Nottingham, Inggris (Ph.D.)</p></div></article><article class="pcard"><img src="foto/15_johanita-anggia-rini.jpg" alt="Johanita Anggia Rini, S.T., M.T., Ph.D."><div>
+          <div class="role">Sekretaris Program Studi Arsitektur Program Sarjana</div><h3>Johanita Anggia Rini, S.T., M.T., Ph.D.</h3>
+          <a href="mailto:johanita@uii.ac.id">johanita@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Gadjah Mada (S.T.) · Institut Teknologi Bandung (M.T.) · Fatih Sultan Mehmet Vakıf University, Turki (Ph.D., 2021)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/10_assoc-prof-dr-yulianto-purwono-prihatmaji.jpg" alt="Dr. Ar. Yulianto Purwono Prihatmaji, S.T., M.T., IPM., IAI."><div>
+          <div class="role">Ketua Program Studi Profesi Arsitek</div><h3>Dr. Ar. Yulianto Purwono Prihatmaji, S.T., M.T., IPM., IAI.</h3>
+          <a href="mailto:prihatmaji@uii.ac.id">prihatmaji@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Islam Indonesia (S.T.) · Institut Teknologi Bandung (M.T.) · Kyoto University, Jepang (Dr., Sustainable Humanosphere)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/02_dr-ir-revianto-budi-santosa.jpg" alt="Dr. Ir. Revianto Budi Santosa, M.Arch."><div>
+          <div class="role">Ketua Program Studi Arsitektur Program Magister</div><h3>Dr. Ir. Revianto Budi Santosa, M.Arch.</h3>
+          <a href="mailto:revianto@uii.ac.id">revianto@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Gadjah Mada (S1, 1991) · McGill University, Kanada (M.Arch., 1997) · Institut Teknologi Sepuluh Nopember (Doktor Arsitektur, 2017)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/36_stefy-prasasti-anggraini.jpg" alt="Stefy Prasasti Anggraini, S.T., M.Arch."><div>
+          <div class="role">Kepala Laboratorium Reka Rupa dan Ruang</div><h3>Stefy Prasasti Anggraini, S.T., M.Arch.</h3>
+          <a href="mailto:stefy.prasasti.anggraini@uii.ac.id">stefy.prasasti.anggraini@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Islam Indonesia (S.T. dan Profesi Arsitek) · Universitas Gadjah Mada (Magister)</p></div></article><article class="pcard"><img src="foto/37_faiz-hamdi-suprahman.jpg" alt="Faiz Hamdi Suprahman, S.T., M.A."><div>
+          <div class="role">Kepala Laboratorium Pemodelan Arsitektur dan Perkotaan</div><h3>Faiz Hamdi Suprahman, S.T., M.A.</h3>
+          <a href="mailto:faizsuprahman@uii.ac.id">faizsuprahman@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Sebelas Maret (S.T., 2011) · China Academy of Art, Tiongkok (M.A. Architecture, 2020)</p></div></article><article class="pcard"><img src="foto/31_syarifah-ismailiyah-al-athas.jpg" alt="Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D."><div>
+          <div class="role">Kepala Laboratorium Komunikasi Arsitektur dan Bisnis</div><h3>Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D.</h3>
+          <a href="mailto:syarifah.alathas@uii.ac.id">syarifah.alathas@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Institut Teknologi Bandung (S.T., M.T.) · University of Florida, Amerika Serikat (Ph.D. Computational Architecture)</p></div></article><article class="pcard"><img src="foto/09_prof-dr-ar-noor-cholis-idham.jpg" alt="Prof. Dr. Ar. Noor Cholis Idham, IAI"><div>
+          <div class="role">Kepala Laboratorium Teknologi dan Kinerja Bangunan</div><h3>Prof. Dr. Ar. Noor Cholis Idham, IAI</h3>
+          <a href="mailto:idham@uii.ac.id">idham@uii.ac.id</a>
+          <p><b>Riwayat akademik</b><br>Universitas Islam Indonesia (S.T., 1995) · Eastern Mediterranean University, Turki (M.Arch., 2006) · Eastern Mediterranean University, Turki (Ph.D., 2011)</p></div></article></div>
+</div></section></main><main class="page" data-p="dosen"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Dosen</div>
+  <h1 class="disp">Dosen program studi</h1>
+  <p>Tiga puluh tujuh dosen, dengan bidang kajian dan riwayat pendidikan masing-masing. Belum dikelompokkan menurut topik studi.</p>
+</div></div>
+<section><div class="wrap"><div class="dgrid"><article class="dcard"><img src="foto/01_assoc-prof-arif-budi-sholihah.jpg" alt="Assoc. Prof. Arif Budi Sholihah, S.T., M.Sc., Ph.D."><div class="in">
+          <h3>Assoc. Prof. Arif Budi Sholihah, S.T., M.Sc., Ph.D.</h3><a class="em" href="mailto:arif.sholihah@uii.ac.id">arif.sholihah@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Sc. (Universiti Teknologi Malaysia) · Ph.D. (University of Nottingham, Inggris)</div>
+          <p>Arif menekuni pusaka perkotaan, baik yang berwujud (bangunan, jalan, ruang publik) maupun tak berwujud (festival, tradisi, aktivitas warga), di distrik bersejarah Islam di Indonesia. Disertasinya di University of Nottingham dan publikasi lanjutannya membahas peran festival tradisional, kualitas jalan tradisional, citra jalan Pecinan, serta aktivitas informal sebagai penjaga identitas budaya kota. Penelitiannya meraih Best Paper pada konferensi AicE-Bs (2016), dan jejaringnya menjangkau NUS, Universiti Malaya, serta University of Nottingham. Bagi mahasiswa pascasarjana, ia membimbing pertanyaan tentang bagaimana kehidupan sehari-hari membentuk dan mempertahankan makna kawasan bersejarah, dengan metode observasi perilaku, pemetaan aktivitas, dan penilaian kualitas ruang jalan. Bidang ini relevan bagi siapa pun yang ingin bekerja di persimpangan konservasi, desain kota, dan kajian budaya.</p></div></article><article class="dcard"><img src="foto/02_dr-ir-revianto-budi-santosa.jpg" alt="Dr. Ir. Revianto Budi Santosa, M.Arch."><div class="in">
+          <h3>Dr. Ir. Revianto Budi Santosa, M.Arch.</h3><a class="em" href="mailto:revianto@uii.ac.id">revianto@uii.ac.id</a>
+          <div class="ed">S1 Arsitektur (UGM, 1991) · M.Arch. (McGill University, Kanada, 1997) · Doktor Arsitektur (ITS, 2017)</div>
+          <p>Revianto adalah sejarawan dan teoretikus arsitektur yang membaca rumah, masjid, dan kota sebagai teks budaya. Ia menjadi penulis sekaligus ketua editor Ensiklopedia Arsitektur Islam Indonesia (tiga jilid, Kementerian Agama, 2024), dan menulis Omah: Membaca Makna Rumah Jawa, Kudus: Sepenggal Yerusalem di Tanah Jawa (2019), serta Keistimewaan Yogyakarta dalam Perspektif Arsitektur (2022). Sejak 2015 ia memimpin Dewan Warisan Budaya Kota Yogyakarta dan menjadi anggota Tim Ahli Cagar Budaya Sleman. Praktik konservasinya meliputi kawasan Masjid Sunan Kudus, Masjid Al Wustho Mangkunegaran, museum hidup Kotagede, hingga Langgar Kidul dan Pawiyatan KHA Dahlan (2026). Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang makna dan simbolisme ruang, sejarah arsitektur Islam Nusantara, serta konservasi berbasis nilai, dengan pendekatan hermeneutik, historiografi, dan kajian kawasan.</p></div></article><article class="dcard"><div class="nofoto" style="height:230px">FOTO MENYUSUL</div><div class="in">
+          <h3>Dr.-Ing. Putu Ayu Pramanasari Agustiananda, S.T., M.A.</h3><a class="em" href="mailto:agustiananda@uii.ac.id">agustiananda@uii.ac.id</a>
+          <div class="ed">S.T. (Universitas Indonesia) · M.A. World Heritage Studies (BTU Cottbus, Jerman) · Dr.-Ing. (Bauhaus-Universität Weimar)</div>
+          <p>Putu menempuh studi pusaka dunia di BTU Cottbus dengan beasiswa DAAD dan meraih doktor di Bauhaus-Universität Weimar. Fokusnya adalah manajemen pusaka dan konservasi kota, bagaimana pemerintah daerah, komunitas, dan pemilik bangunan berbagi peran dalam menjaga kawasan bersejarah. Bukunya Cultural Heritage and Urban Conservation in Indonesia: Surakarta (2014) dan riset adaptive reuse bangunan pusaka menempatkannya di antara kebijakan pelestarian dan praktik desain. Ia juga terlibat dalam kajian jalur evakuasi inklusif di kawasan padat dengan analisis space syntax. Bagi mahasiswa magister dan doktor, ia membuka ruang riset tentang tata kelola dan kebijakan pusaka, pemanfaatan ulang bangunan bersejarah, serta keselamatan kawasan bersejarah, dengan pendekatan studi kebijakan, analisis pemangku kepentingan, dan analisis spasial. Pengalamannya di Jerman menjadi jembatan untuk kolaborasi riset Eropa-Asia Tenggara.</p></div></article><article class="dcard"><img src="foto/04_dr-ir-ahmad-saifudin-mutaqi.jpg" alt="Dr. Ir. Ahmad Saifudin Mutaqi, M.T."><div class="in">
+          <h3>Dr. Ir. Ahmad Saifudin Mutaqi, M.T.</h3><a class="em" href="mailto:ahmadsaifudin@uii.ac.id">ahmadsaifudin@uii.ac.id</a>
+          <div class="ed">Sarjana Arsitektur (UGM, 1987) · Magister Teknik Arsitektur (UGM, 1994) · Doktor Arsitektur, konsentrasi Arsitektur Digital (Universitas Katolik Soegijapranata, 2025)</div>
+          <p>Mutaqi memadukan pengalaman panjang sebagai arsitek praktisi dengan riset doktoral di bidang arsitektur digital. Kasus utamanya adalah pemugaran Candi Kimpulan di kompleks Perpustakaan UII: ia mengembangkan rekonstruksi digital, Heritage-BIM, dan realitas virtual untuk candi yang terkubur, yang terbit antara lain di jurnal terindeks Scopus (ARTEKS, 2026; IJCE dan CEA, 2025). Ia juga meneliti valuasi ekonomi pusaka, pendanaan partisipatif untuk pelestarian, dan lean construction yang peka pusaka, serta menulis Manajemen Bisnis Arsitektur (2023) dan Architecture Neo-Nusantara (2022). Portofolio praktiknya mencakup rumah sakit, sekolah, hotel, dan gedung perkantoran. Bagi mahasiswa magister dan doktor, ia membimbing riset pelestarian berbasis teknologi digital (HBIM, VR, fotogrametri), ekonomi dan pembiayaan pusaka, serta manajemen proyek arsitektur, bidang yang menghubungkan K1 dengan K4 dan K5.</p></div></article><article class="dcard"><img src="foto/05_ir-toni-kunto-wibisono.jpg" alt="Ir. Toni Kunto Wibisono, M.T."><div class="in">
+          <h3>Ir. Toni Kunto Wibisono, M.T.</h3><a class="em" href="mailto:tony.kunto@uii.ac.id">tony.kunto@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Toni memadukan praktik desain dan riset revitalisasi bangunan bersejarah. Karyanya pada bangunan pusaka di kawasan Kotabaru, Yogyakarta, memperoleh IAI Award kategori Special Mention (2019), dan portofolionya mencakup Rumah Budaya Tembi, Clemie Huis, Gedung Fakultas Ilmu Agama Islam, serta kafetaria Fakultas Bisnis dan Ekonomika UII. Risetnya membahas konsep revitalisasi bangunan Indis dengan fungsi baru sebagai upaya pelestarian (JARDS, 2020) dan desain sisipan (infill) pada rumah limasan Jawa. Bagi mahasiswa magister dan doktor, ia menawarkan perspektif riset berbasis praktik (research by design): bagaimana bangunan lama diberi fungsi baru tanpa kehilangan nilainya, bagaimana bangunan baru hadir secara kontekstual di kawasan pusaka, dan bagaimana keputusan desain diuji terhadap regulasi cagar budaya. Bidang ini penting bagi arsitek yang ingin berkarier di konservasi dan revitalisasi kawasan.</p></div></article><article class="dcard"><img src="foto/06_ir-supriyanta.jpg" alt="Ir. Supriyanta, M.Si."><div class="in">
+          <h3>Ir. Supriyanta, M.Si.</h3><a class="em" href="mailto:supriyanta@uii.ac.id">supriyanta@uii.ac.id</a>
+          <div class="ed">Ir. Arsitektur (UGM) · M.Si. Ilmu Lingkungan (UGM)</div>
+          <p>Dengan latar arsitektur dan ilmu lingkungan, Supriyanta menelaah hubungan antara nilai keislaman dan ruang. Publikasinya membahas nilai-nilai Islam dalam fungsi ruang arsitektur tradisional Jawa (Journal of Islamic Architecture, 2016) dan pembangunan berkelanjutan berbasis nilai-nilai Al-Qur&#x27;an. Ia juga meneliti efek termal perkerasan kawasan Malioboro, serta bersama Noor Cholis Idham memperbarui tingkat risiko permukiman relokasi Gunung Merapi (ICONARP, 2024). Praktik desainnya mencakup bangunan Pondok Pesantren Ibnu Juraimi. Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang epistemologi arsitektur Islam, bagaimana nilai dan ajaran diterjemahkan menjadi tata ruang, serta kajian lingkungan termal kawasan. Kombinasi kajian nilai dan kajian lingkungan ini menjadikannya penghubung antara research area K1, K2, dan K3.</p></div></article><article class="dcard"><img src="foto/07_aryo-akbar-aldiansyah.jpg" alt="Aryo Akbar Aldiansyah, S.T., M.Arch."><div class="in">
+          <h3>Aryo Akbar Aldiansyah, S.T., M.Arch.</h3><a class="em" href="mailto:aryo.akbar.aldiansyah@uii.ac.id">aryo.akbar.aldiansyah@uii.ac.id</a>
+          <div class="ed">S.T., M.Arch. (UGM)</div>
+          <p>Aryo menekuni sejarah dan teori arsitektur Indonesia dalam rentang yang luas: vernakular, lintas budaya, modern, hingga pascamodern. Kajiannya tentang morfologi kawasan permukiman Sekoja di Jambi memperlihatkan minatnya pada bagaimana permukiman tumbuh dan berubah dari waktu ke waktu. Ia juga mengembangkan tur virtual berbasis game engine serta prototipe hunian bergerak dan toilet publik melalui hibah internal, sehingga kajian sejarah tidak berhenti di arsip tetapi hadir dalam medium digital yang dekat dengan generasi muda. Bagi mahasiswa magister, ia dapat menjadi rekan riset untuk kajian morfologi permukiman, dokumentasi arsitektur lintas budaya, dan visualisasi digital pusaka. Sebagai young researcher, ia berada di jalur yang tepat untuk melanjutkan studi doktor di bidang sejarah arsitektur Indonesia dan humaniora digital.</p></div></article><article class="dcard"><img src="foto/08_ir-munichy-b-edrees.jpg" alt="Ir. Munichy B. Edrees, M.Arch.  ◆"><div class="in">
+          <h3>Ir. Munichy B. Edrees, M.Arch.  ◆</h3><a class="em" href="mailto:munichy@uii.ac.id">munichy@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Arch. (University of the Philippines)</div>
+          <p>Munichy adalah dosen emeritus yang lama berkiprah dalam kajian arsitektur Islam dan Nusantara di UII, dengan latar pendidikan magister arsitektur dari University of the Philippines. Dalam struktur research area, ia diusulkan berperan sebagai pembina dan penasihat: menjaga kesinambungan nilai, pengalaman, dan ingatan institusional lintas generasi dosen Sekolah Arsitektur UII. Bagi mahasiswa pascasarjana, kehadiran pembina seperti ini penting untuk memahami sejarah pemikiran arsitektur di UII sendiri, bagaimana gagasan arsitektur Islam dan Nusantara tumbuh di kampus ini, sekaligus sebagai narasumber dalam riset sejarah lisan pendidikan arsitektur di Indonesia. [Rincian riset, publikasi, dan karya perlu dilengkapi oleh yang bersangkutan agar biodata ini dapat digunakan untuk promosi.]</p></div></article><article class="dcard"><img src="foto/09_prof-dr-ar-noor-cholis-idham.jpg" alt="Prof. Dr. Ar. Noor Cholis Idham, IAI"><div class="in">
+          <h3>Prof. Dr. Ar. Noor Cholis Idham, IAI</h3><a class="em" href="mailto:idham@uii.ac.id">idham@uii.ac.id</a>
+          <div class="ed">S.T. (UII, 1995) · M.Arch. (Eastern Mediterranean University, 2006) · Ph.D. (Eastern Mediterranean University, 2011)</div>
+          <p>Idham adalah guru besar arsitektur dan mitigasi bencana. Disertasinya di Eastern Mediterranean University mengembangkan prosedur penilaian visual cepat kerentanan gempa untuk rumah vernakular non-engineered di Jawa, yang kemudian berkembang menjadi rangkaian riset tentang keselamatan hunian, hunian sementara pascagempa Palu-Sigi, dan risiko permukiman relokasi Merapi. Ia menulis lebih dari sepuluh buku, antara lain Prinsip-Prinsip Desain Arsitektur Tahan Gempa (2014), Arsitektur dan Kenyamanan Termal (2016), Arsitektur Kubah dan Konfigurasinya (2020, 2023), dan Designing a Safe High-Rise Residential Building in War Zones (2026), serta publikasi di Frontiers of Architectural Research. Ia juga anggota tim akreditasi internasional KAAB dan penilai nasional jabatan akademik dosen. Bagi mahasiswa magister dan doktor, ia membimbing riset kerentanan bangunan, simulasi evakuasi, adaptasi iklim arsitektur vernakular, dan arsitektur kemanusiaan.</p></div></article><article class="dcard"><img src="foto/10_assoc-prof-dr-yulianto-purwono-prihatmaji.jpg" alt="Assoc. Prof. Dr. Yulianto Purwono Prihatmaji, S.T., M.T.  ◆"><div class="in">
+          <h3>Assoc. Prof. Dr. Yulianto Purwono Prihatmaji, S.T., M.T.  ◆</h3><a class="em" href="mailto:prihatmaji@uii.ac.id">prihatmaji@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.T. (ITB) · Dr. Sustainable Humanosphere (Kyoto University, Jepang)</div>
+          <p>Yulianto meraih doktor di Kyoto University dalam bidang Sustainable Humanosphere, dengan fokus pada konstruksi kayu. Risetnya menelusuri sambungan dan sistem struktur kayu bangunan vernakular di Jawa, Batak, Toraja, Sumba, Nias, dan Besemah, serta kerentanan seismik bangunan kayu. Ia juga mengembangkan rangka bambu bertipe gapit dan meneliti adaptabilitas arsitektur rumah sakit. Ia penerima Newton Fund Researcher Links dari British Council (2016) dan penulis Konstruksi dan Bahan Bangunan serta Perancangan Partisipatif Arsitektur Pesantren (2024), dengan jejaring ke Kyoto University, University of Nottingham, dan Architectural Institute of Japan. Bagi mahasiswa magister dan doktor, ia membimbing riset teknologi konstruksi kayu dan bambu, kinerja struktur bangunan tradisional terhadap gempa, serta perancangan partisipatif, pendekatan yang memadukan uji laboratorium, survei lapangan, dan keterlibatan komunitas pengguna.</p></div></article><article class="dcard"><img src="foto/11_dr-jarwa-prasetya-sih-handoko.jpg" alt="Dr. Jarwa Prasetya Sih Handoko, S.T., M.Sc."><div class="in">
+          <h3>Dr. Jarwa Prasetya Sih Handoko, S.T., M.Sc.</h3><a class="em" href="mailto:jarwa.prasetya@uii.ac.id">jarwa.prasetya@uii.ac.id</a>
+          <div class="ed">S.T., M.Sc., Dr. (UGM, 2023)</div>
+          <p>Jarwa meneliti bagaimana hunian berubah dan beradaptasi seiring kebutuhan penghuninya. Disertasinya di UGM dan publikasi turunannya membahas perubahan konfigurasi ruang sebagai bentuk adaptasi hunian serta kerangka teoretis perumahan berkelanjutan di Indonesia (2022). Ia juga menulis prinsip desain arsitektur bioklimatik di iklim tropis dan meneliti panen air hujan pada rumah susun (bab buku Springer, 2017), serta terlibat dalam kajian keberlanjutan sosial permukiman tradisional Jawa dan adaptasi vernakular terhadap energi termal. Arsitek teregistrasi dan Greenship Professional ini juga merancang masjid dan gedung pendidikan. Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang adaptasi dan transformasi hunian, perumahan berkelanjutan dan terjangkau, serta ketangguhan hunian terhadap perubahan iklim, dengan metode studi kasus, analisis tata ruang, dan evaluasi kinerja bangunan.</p></div></article><article class="dcard"><img src="foto/12_muhammad-kholif-lir-widyoputro.jpg" alt="Muhammad Kholif Lir Widyoputro, S.T., M.Sc."><div class="in">
+          <h3>Muhammad Kholif Lir Widyoputro, S.T., M.Sc.</h3><a class="em" href="mailto:kholif@uii.ac.id">kholif@uii.ac.id</a>
+          <div class="ed">S.T. &amp; Profesi Arsitek (UII, 2012–2013) · M.Sc. Desain Kota (UGM, 2016)</div>
+          <p>Kholif adalah dosen, arsitek, perencana kota, dan perencana pariwisata. Ia mengampu Material dan Konstruksi, Infrastruktur Bangunan, dan Teknologi Bangunan Terintegrasi, serta memimpin riset tipe panel arsitektural modular (2023) dan pengaruh desain arsitektur terhadap model bisnis kuliner. Ia juga terlibat dalam analisis big data untuk menemukan lokasi potensial perumahan bersubsidi. Tesis magisternya membahas keterikatan warga pada permukiman tepi Sungai Winongo. Ia tersertifikasi TRIZ Practitioner (Kuala Lumpur, 2024), dilatih GIS dan parametrik (Istanbul, 2023), dan berpengalaman lebih dari sepuluh tahun dalam tim multidisiplin untuk infrastruktur dan pelayanan publik, termasuk master plan pariwisata Kabupaten Merauke. Bagi mahasiswa magister, ia dapat mendampingi riset arsitektur modular dan prefabrikasi untuk pemulihan pascabencana, ekonomi sirkular material bangunan, serta pemanfaatan GIS dan big data dalam keputusan pembangunan.</p></div></article><article class="dcard"><img src="foto/13_prof-dr-ir-sugini.jpg" alt="Prof. Dr. Ir. Sugini, M.T., IAI, GP  ◆"><div class="in">
+          <h3>Prof. Dr. Ir. Sugini, M.T., IAI, GP  ◆</h3><a class="em" href="mailto:sugini@uii.ac.id">sugini@uii.ac.id</a>
+          <div class="ed">Ir., M.T., Dr. (UGM)</div>
+          <p>Sugini adalah pakar sains dan kinerja bangunan. Penelitiannya berpusat pada kenyamanan termal dan ventilasi pasif di iklim tropis lembap, terutama solar chimney miring dan vertikal untuk rumah padat berbiaya rendah (JDBE, 2021; 2019), serta komponen bangunan daur ulang dan bata interlock. Ia juga menguji keberlanjutan rumah vernakular Bugis dan membimbing riset pencahayaan alami rumah tradisional Aceh dengan climate-based daylight modelling. Ia menulis tujuh buku, merancang belasan karya, dan konsisten meraih predikat dosen berprestasi. Sebagai top researcher research area ini, ia kini memayungi riset material dan struktur, termasuk bambu dan struktur vernakular. Bagi mahasiswa magister dan doktor, ia membimbing riset eksperimental dan simulasi kinerja bangunan, termal, ventilasi, pencahayaan, dan material, dengan pengukuran lapangan, uji model, dan simulasi komputasional, untuk menjawab satu pertanyaan besar: bagaimana rumah rakyat bisa sehat, nyaman, dan hemat energi.</p></div></article><article class="dcard"><img src="foto/14_aisyah-zakiah.jpg" alt="Aisyah Zakiah, S.T., M.Arch., Ph.D."><div class="in">
+          <h3>Aisyah Zakiah, S.T., M.Arch., Ph.D.</h3><a class="em" href="mailto:aisyah.zakiah@uii.ac.id">aisyah.zakiah@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Arch. (University of Melbourne, Australia) · Ph.D. bidang komputasi (University College London, Inggris)</div>
+          <p>Aisyah menempuh doktor bidang komputasi di University College London (UCL) setelah magister di University of Melbourne. Ia meneliti energi bangunan dan sistem energi perkotaan, building-integrated photovoltaics (BIPV), serta optimasi multi-objektif dan desain generatif. Risetnya antara lain menghitung potensi BIPV pada gedung kampus tropis, menganalisis tata letak rumah hemat energi di iklim tropis (DIMENSI, 2020), dan mengkaji hambatan perumahan hijau di Indonesia. Sebagai managing editor JARDS, ia turut membangun ekosistem publikasi Sekolah Arsitektur. Bagi mahasiswa magister dan doktor, ia membuka jalur riset kinerja bangunan berbasis data dan simulasi: pemodelan energi, analisis potensi surya, optimasi desain terhadap banyak kriteria, dan peta jalan net-zero kampus atau kawasan. Keahliannya menjadi jembatan alami antara research area K3 dan K5.</p></div></article><article class="dcard"><img src="foto/15_johanita-anggia-rini.jpg" alt="Johanita Anggia Rini, S.T., M.T., Ph.D."><div class="in">
+          <h3>Johanita Anggia Rini, S.T., M.T., Ph.D.</h3><a class="em" href="mailto:johanita@uii.ac.id">johanita@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.T. (ITB) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turki, 2021)</div>
+          <p>Johanita meneliti hubungan antara struktur, konstruksi, dan bentuk pada arsitektur vernakular Indonesia. Disertasinya di Turki menghasilkan kajian kinerja struktur dan tahapan konstruksi rumah gadang Sumatra Barat (2021), dan ia juga menelusuri perkembangan struktur rumah limasan dan joglo setelah gempa Yogyakarta 2006, perubahan perilaku membangun pascagempa, serta perubahan material atap rumah joglo Banyumasan (2026). Lima tahun studi di Istanbul memberinya perspektif lintas budaya, dan praktiknya mencakup masjid, sekolah, dan fasilitas kesehatan. Bergabung dengan research area Sains, Material &amp; Kinerja Bangunan, ia memperkuat dimensi struktur dan material. Bagi mahasiswa magister dan doktor, ia membimbing riset struktur bangunan tradisional, transformasi material dan teknik konstruksi, serta kinerja struktur vernakular, dengan survei terukur, analisis struktur, dan wawancara dengan tukang dan pemilik rumah.</p></div></article><article class="dcard"><img src="foto/16_dyah-hendrawati.jpg" alt="Dyah Hendrawati, S.T., M.Sc."><div class="in">
+          <h3>Dyah Hendrawati, S.T., M.Sc.</h3><a class="em" href="mailto:dyahhendrawati@uii.ac.id">dyahhendrawati@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.Sc. (UGM)</div>
+          <p>Dyah meneliti bangunan hijau, arsitektur tropis, efisiensi energi, dan energi terbarukan. Penelitiannya mencakup kinerja ventilasi alami pada sekolah di masa pandemi (2021), air sebagai alat pengendali iklim mikro, kenyamanan termal, dan ketangguhan bangunan. Ia menulis buku Kendali SADA (UII Press, 2021) dan tersertifikasi Greenship Professional dari GBCI, serta membimbing mahasiswa hingga menghasilkan kekayaan intelektual. Sebagai kepala laboratorium, ia memahami sisi pengukuran dan peralatan riset kinerja bangunan. Bagi mahasiswa magister, ia dapat mendampingi riset pengukuran lapangan dan evaluasi pascahuni: kualitas udara dan ventilasi ruang kelas, strategi pendinginan dengan elemen air dan vegetasi, serta penilaian bangunan berdasarkan perangkat rating hijau. Topik-topik ini langsung terhubung dengan program Living Lab Kampus UII Sehat &amp; Net-Zero.</p></div></article><article class="dcard"><img src="foto/17_wisnu-hendrawan-bayuaji.jpg" alt="Wisnu Hendrawan Bayuaji, S.T., M.A."><div class="in">
+          <h3>Wisnu Hendrawan Bayuaji, S.T., M.A.</h3><a class="em" href="mailto:wisnu.hendrawan@uii.ac.id">wisnu.hendrawan@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.A. (Jerman)</div>
+          <p>Wisnu mendalami arsitektur regeneratif serta rekayasa pencahayaan dan visual. Risetnya menelaah hubungan iluminasi dengan kinerja belajar siswa, pencahayaan interior masjid, warna untuk wayfinding di bandara, pencahayaan bagi anak autistik, dan kenyamanan visual perpustakaan. Ia membawa pengalaman praktik internasional bersama C&amp;A Design Group (Hong Kong/Inggris) dan meraih sejumlah kemenangan sayembara, termasuk desain RSPUI dan Alun-Alun Kidul. Sebagai kepala Laboratorium Kinerja dan Teknologi Bangunan, ia mengelola fasilitas pengukuran yang menjadi tulang punggung riset research area. Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang pencahayaan alami dan buatan, persepsi visual dan perilaku pengguna, serta neuro-arsitektur, dengan pengukuran luminansi, simulasi pencahayaan, dan eksperimen persepsi. Bidang ini relevan bagi perancangan sekolah, ruang ibadah, fasilitas kesehatan, dan ruang inklusif.</p></div></article><article class="dcard"><img src="foto/18_ir-etik-mufida.jpg" alt="Ir. Etik Mufida, M.Eng.  ◆"><div class="in">
+          <h3>Ir. Etik Mufida, M.Eng.  ◆</h3><a class="em" href="mailto:etik.mufida@uii.ac.id">etik.mufida@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Eng. (Fachhochschule Köln, Jerman)</div>
+          <p>Etik berkiprah dalam kajian lingkungan binaan berkelanjutan dengan latar pendidikan rekayasa di Fachhochschule Köln, Jerman, tradisi pendidikan teknik terapan yang menekankan keterkaitan antara riset dan praktik. Dalam research area Sains, Material &amp; Kinerja Bangunan Berkelanjutan, ia diharapkan memperkuat dimensi teknis dan terapan, khususnya dalam menghubungkan prinsip keberlanjutan dengan teknologi bangunan yang dapat diterapkan. Bagi mahasiswa magister, perspektif rekayasa terapan semacam ini membantu menerjemahkan temuan riset kinerja bangunan menjadi rekomendasi desain dan spesifikasi teknis yang benar-benar dapat dilaksanakan. [Rincian topik riset, publikasi, dan karya perlu dilengkapi oleh yang bersangkutan agar biodata ini lebih kuat untuk promosi kepada calon mahasiswa dan mitra.]</p></div></article><article class="dcard"><img src="foto/19_abdul-robbi-maghzaya.jpg" alt="Abdul Robbi Maghzaya, S.T., M.Sc."><div class="in">
+          <h3>Abdul Robbi Maghzaya, S.T., M.Sc.</h3><a class="em" href="mailto:155120102@uii.ac.id">155120102@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Sc. (UGM), tesis: kajian struktural konstruksi atap empyak rumah tradisional Yogyakarta</div>
+          <p>Robbi menekuni teknologi dan material bangunan sejak menjadi asisten riset uji standar rumah tahan gempa pascagempa Yogyakarta 2006 (didanai GTZ Jerman). Tesisnya mengkaji nilai struktural atap empyak rumah tradisional Yogyakarta. Sejak itu ia menguji beragam material: penampang batang pisang sebagai panel peredam suara, bambu laminasi terpilin untuk kualitas cahaya, panel bambu berisi karbon aktif penyerap polusi udara, serta bata dari botol kaca bekas (Bokabe). Ia memimpin riset kekuatan sambungan bambu &quot;Baumetal&quot; (2022) dan terlibat dalam program Kedaireka Bambooland, Bamboo Scholae, dan RIMBA: rumah bambu modular inovatif (2024), serta kajian arsitektur apung untuk mitigasi banjir di Bulungan (2024). Bagi mahasiswa magister, ia dapat mendampingi riset eksperimental material dan sambungan bambu, rumah modular, dan prototipe skala 1:1 yang siap dihilirkan.</p></div></article><article class="dcard"><img src="foto/20_prof-ar-ir-suparwoko.jpg" alt="Prof. Ar. Ir. Suparwoko, MURP., Ph.D., IAI, IAP"><div class="in">
+          <h3>Prof. Ar. Ir. Suparwoko, MURP., Ph.D., IAI, IAP</h3><a class="em" href="mailto:suparwoko@uii.ac.id">suparwoko@uii.ac.id</a>
+          <div class="ed">Ir. Arsitektur (UGM) · MURP Perencanaan Kota &amp; Desa (Technical University of Nova Scotia, Kanada) · Ph.D. Urban Studies (Victoria University, Australia)</div>
+          <p>Suparwoko adalah guru besar perencanaan dan perancangan kota. Disertasinya di Victoria University membangun pendekatan pariwisata berbasis komunitas di Indonesia, yang terbit sebagai buku (2012). Karyanya terbaru, Menjadi Kota Hijau (UII Press, 2024), merangkum perhatiannya pada ruang terbuka hijau, urban farming pada selubung bangunan, dan pemanfaatan lahan tidur untuk ketahanan pangan. Ia juga mengembangkan prototipe rumah sederhana tipe 24-36 dari pipa PVC, baja ringan, dan papan GRC bagi masyarakat berpenghasilan rendah, eco-lodge bambu laminasi knock-down beratap ijuk, serta kajian rumah adaptif iklim bersama Habitat for Humanity (2025), dengan dua paten sederhana. Analisis tekno-ekonomi PV atap masjid yang ia tulis terbit di Scientific Reports (2022). Bagi mahasiswa magister dan doktor, ia membimbing riset rancang kota, perumahan terjangkau, dan pariwisata komunitas yang berujung pada kebijakan dan produk.</p></div></article><article class="dcard"><img src="foto/21_ir-hanif-budiman.jpg" alt="Ir. Hanif Budiman, M.T., Ph.D."><div class="in">
+          <h3>Ir. Hanif Budiman, M.T., Ph.D.</h3><a class="em" href="mailto:habudiman@uii.ac.id">habudiman@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.T. (ITB) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turki)</div>
+          <p>Hanif memadukan gambar tangan ekspresif dengan kajian lanskap kota bersejarah. Ia menulis buku tentang arsitektur dan lanskap kota Istanbul, termasuk Mimarlığın İstanbulu (2016), serta meneliti peran keraton bagi masa depan kota di Indonesia dan sumbu kosmologis Yogyakarta. Publikasinya bersama Noor Cholis Idham membahas gambar tangan dan ekspresi arsitektur, termasuk peluang gambar tangan di era digital. Kepekaan visualnya menjadikannya duta kuat Sekolah Arsitektur UII di mata calon mahasiswa. Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang pembacaan lanskap kota melalui gambar (drawing as research), hubungan kosmologi dengan struktur kota, dan pengelolaan lanskap kota bersejarah, relevan dengan pengelolaan Sumbu Filosofi Yogyakarta sebagai Warisan Dunia. Metode yang ditawarkan menggabungkan observasi, sketsa analitis, dan kajian sejarah kota.</p></div></article><article class="dcard"><img src="foto/22_ir-fajriyanto.jpg" alt="Ir. Fajriyanto, M.T."><div class="in">
+          <h3>Ir. Fajriyanto, M.T.</h3><a class="em" href="mailto:fajriyanto@uii.ac.id">fajriyanto@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Fajriyanto meneliti eko-arsitektur permukiman bantaran sungai serta ketangguhan permukiman terhadap banjir dan kebakaran, dengan lokasi kajian di Sungai Gajah Wong dan Code, Yogyakarta. Ia memperoleh hibah riset JARS untuk kajian di Kampung Jogoyudan (2023) dan menulis tentang perancangan ulang permukiman bantaran berbasis eko-arsitektur. Ia juga merancang pesantren untuk Yayasan Masjid Jami Al-Jufri, memadukan riset lapangan dengan praktik desain. Bagi mahasiswa magister, ia dapat mendampingi riset permukiman informal di tepi sungai: pemetaan risiko banjir dan kebakaran, strategi penataan tanpa penggusuran, dan desain partisipatif bersama warga. Topik ini menjadi inti program Kampung Tangguh Antroposen, yang mempertemukan arsitektur dengan teknik lingkungan, teknik sipil, dan hukum agraria.</p></div></article><article class="dcard"><div class="nofoto" style="height:230px">FOTO MENYUSUL</div><div class="in">
+          <h3>Ir. Muhammad Iftironi, M.L.A.  ◆</h3><span class="em">email menyusul</span>
+          <div class="ed">Ir. (UGM) · M.L.A. (Universiti Putra Malaysia)</div>
+          <p>Berlatar pendidikan magister arsitektur lanskap dari Universiti Putra Malaysia, Iftironi memperkuat dimensi lanskap budaya dalam research area Urbanisme Regeneratif. Ia pernah mempresentasikan tema Javanese Landscape kepada delegasi UPM dan membimbing mahasiswa peraih Blue Ribbon Award. Lanskap budaya Jawa, hubungan antara tata ruang, vegetasi, air, dan makna, adalah bidang yang masih jarang digarap secara sistematis dan berpotensi menjadi kekhasan riset Sekolah Arsitektur UII. Bagi mahasiswa magister, bidang ini membuka topik tentang lanskap permukiman tradisional, taman dan ruang terbuka bersejarah, serta infrastruktur hijau berbasis kearifan lokal. [Rincian riset, publikasi, dan karya perlu dilengkapi oleh yang bersangkutan agar biodata ini lebih kuat untuk promosi.]</p></div></article><article class="dcard"><img src="foto/24_ir-handoyotomo.jpg" alt="Ir. Handoyotomo, M.T.  ◆"><div class="in">
+          <h3>Ir. Handoyotomo, M.T.  ◆</h3><a class="em" href="mailto:handoyotomo@uii.ac.id">handoyotomo@uii.ac.id</a>
+          <div class="ed">Ir. · M.T. (ITB)</div>
+          <p>Handoyotomo membawa perspektif ekonomi bangunan ke dalam studio perancangan, antara lain melalui kuliah pakar Merancang Bangunan dengan Pertimbangan Ekonomi Bangunan bagi mahasiswa studio perancangan. Ekonomi bangunan, biaya siklus hidup, kelayakan investasi, dan efisiensi rancangan, adalah pengetahuan yang kerap terlewat dalam pendidikan arsitektur, padahal menentukan apakah sebuah gagasan dapat dibangun. Dalam research area Urbanisme Regeneratif, Permukiman Desakota &amp; Properti Berkelanjutan, keahlian ini menopang topik hunian terjangkau berbasis wakaf dan kawasan transit. Bagi mahasiswa magister, bidang ini membuka riset tentang analisis biaya dan kelayakan desain, nilai ekonomi bangunan hijau, dan model pembiayaan perumahan. [Rincian riset, publikasi, dan karya perlu dilengkapi oleh yang bersangkutan.]</p></div></article><article class="dcard"><img src="foto/25_yulia-pratiwi.jpg" alt="Yulia Pratiwi, S.T., M.Eng., Ph.D.  ◆"><div class="in">
+          <h3>Yulia Pratiwi, S.T., M.Eng., Ph.D.  ◆</h3><a class="em" href="mailto:yulia.pratiwi@uii.ac.id">yulia.pratiwi@uii.ac.id</a>
+          <div class="ed">S.T. Perencanaan Wilayah &amp; Kota (UNS) · M.Eng. (UGM) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turki)</div>
+          <p>Yulia berlatar perencanaan wilayah dan kota, lalu mendalami arsitektur Islam dalam konteks ruang dan sosial melalui studi doktoral di Turki. Ia meneliti transformasi fungsi ruang publik, pemetaan fungsi dan aksesibilitas citywalk, revitalisasi pasar tradisional seperti Pasar Klewer, serta kota Muslim tradisional. Bersama Noor Cholis Idham, ia menulis tentang keberlanjutan islamisasi ruang pada makam dan masjid makam Jawa, serta sinkronisasi ruang Hindu-Buddha dalam masjid tradisional Jawa (JARDS, 2024). Ia meraih best paper SNPPT III (2017) dan berjejaring dengan University of Nottingham serta forum UIA. Bagi mahasiswa magister dan doktor, ia membuka jalur riset tentang ruang publik dan pasar, morfologi kota Muslim, dan akulturasi ruang, perpaduan analisis perencanaan dengan kajian sejarah arsitektur Islam.</p></div></article><article class="dcard"><img src="foto/26_agus-setiawan.jpg" alt="Agus Setiawan, S.T., M.Arch."><div class="in">
+          <h3>Agus Setiawan, S.T., M.Arch.</h3><a class="em" href="mailto:215121301@uii.ac.id">215121301@uii.ac.id</a>
+          <div class="ed">S.T., M.Arch. (UGM; lulusan terbaik magister FT UGM 2020)</div>
+          <p>Agus meneliti real estat dan transit-oriented development (TOD), antara lain tipologi TOD di kawasan Stasiun Maguwo, Yogyakarta (ARTEKS, 2020). Ia lulus sebagai lulusan terbaik magister Fakultas Teknik UGM dengan IPK 4,00, tercatat sebagai arsitek teregistrasi IAI dan Greenship Professional, serta memiliki portofolio master plan dan DED sejumlah rumah sakit, antara lain RS Aulia, RS Prima Husada, dan RS Islam Surakarta. Gabungan riset TOD dan pengalaman fasilitas kesehatan menjadi modal kuat untuk kemitraan dengan industri dan pemerintah. Bagi mahasiswa magister, ia dapat mendampingi riset pengembangan kawasan transit dan nilai lahan, perencanaan fasilitas kesehatan, serta kelayakan properti berkelanjutan. Sebagai young researcher, ia berada pada posisi strategis untuk melanjutkan studi doktor di bidang real estat dan perencanaan kawasan.</p></div></article><article class="dcard"><img src="foto/27_baritoadi-buldan-rayaganda-rito.jpg" alt="Baritoadi Buldan Rayaganda Rito, S.T., M.A."><div class="in">
+          <h3>Baritoadi Buldan Rayaganda Rito, S.T., M.A.</h3><a class="em" href="mailto:baritoadi@uii.ac.id">baritoadi@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.A. Landscape Architecture (Hochschule Anhalt, Jerman, 2014)</div>
+          <p>Baritoadi meraih magister arsitektur lanskap di Hochschule Anhalt, Jerman, dengan beasiswa unggulan dan memperoleh Hellriegel Preis. Ia menekuni lanskap dan urban design, BIM, bangunan hijau, dan praktik profesional. Bersama Noor Cholis Idham, ia menulis pendekatan desain lanskap dalam konteks pusaka (kasus fasilitas batu bara Pelabuhan Emmahaven, Sawahlunto) dan bab buku SpringerVS (2020) tentang permukiman informal tepi Sungai Code, serta terlibat dalam master plan Alun-alun Prembun, Taman Silo Sawahlunto, dan penanganan permukiman kumuh Magelang. Ia juga meneliti lahan basah buatan untuk lanskap ruang publik. Bagi mahasiswa magister, ia dapat mendampingi riset lanskap kawasan pusaka dan pascaindustri, infrastruktur hijau-biru perkotaan, serta lanskap permukiman tepi sungai, bidang yang tumbuh cepat seiring kebutuhan adaptasi iklim kota.</p></div></article><article class="dcard"><img src="foto/28_prof-dr-ing-ir-ilya-fadjar-maharika.jpg" alt="Prof. Dr.-Ing. Ir. Ilya Fadjar Maharika, M.A."><div class="in">
+          <h3>Prof. Dr.-Ing. Ir. Ilya Fadjar Maharika, M.A.</h3><a class="em" href="mailto:maharika@uii.ac.id">maharika@uii.ac.id</a>
+          <div class="ed">Ir. Arsitektur (UGM, 1993) · M.A. Architecture (University of York, Inggris, 1999) · Dr.-Ing. Teori Arsitektur &amp; Perkotaan (Universität Kassel, Jerman, 2006)</div>
+          <p>Ilya meneliti teori arsitektur dan perkotaan, khususnya pembentukan ruang desakota dan regenerasi kawasan urban-rural. Rangkaian risetnya mencakup prasarana data lingkungan berbasis Internet of Things di kampung informal (DRPM, 2017-2019), Living Lab bersama State University of New York at Buffalo, renaturalisasi bantaran sungai berbasis permakultur di Kampung Terban, model regenerasi desakota yang tangguh (DRPM, 2022-2024), dan model BIM untuk pendidikan arsitektur. Buku-bukunya, Umranisme (2018), Open Design (2017), dan Manifesto Arsitektur Antroposen Indonesia (2024), menawarkan kerangka berpikir orisinal. Ia mengoordinasikan konsorsium Erasmus+ iHiLEAD, turut menyusun SKKNI bidang BIM, dan menjadi sekretaris Majelis Akreditasi LAMDEPILAR. Bagi mahasiswa magister dan doktor, ia membimbing riset teori arsitektur, desakota dan regenerasi kawasan, teknologi partisipatif, serta pedagogi arsitektur.</p></div></article><article class="dcard"><img src="foto/29_ir-wiryono-raharjo.jpg" alt="Ir. Wiryono Raharjo, M.Arch., Ph.D."><div class="in">
+          <h3>Ir. Wiryono Raharjo, M.Arch., Ph.D.</h3><a class="em" href="mailto:raharjo@uii.ac.id">raharjo@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Arch. (Technical University of Nova Scotia, Kanada) · Ph.D. (University of Melbourne, Australia, 2010)</div>
+          <p>Wiryono adalah pakar arsitektur pro-rakyat miskin dan urbanisme informal. Disertasinya di University of Melbourne membahas stabilisasi tenure di permukiman informal, dan tulisannya bersama Kim Dovey, Becoming Prosperous: Informal Urbanism in Yogyakarta (Routledge, 2010), serta Teaching Informal Urbanism (Journal of Architectural Education, 2013) banyak dirujuk. Ia meraih Dean&#x27;s Prize University of Melbourne dan hibah Ford Foundation ASIA Fellows, pernah menjabat Wakil Rektor Bidang Kemitraan dan Kewirausahaan UII (2018-2022), dan pada 2026 terpilih mengikuti riset MSCA ODD-EA (Uni Eropa) di Uniwersytet Ekonomiczny w Krakowie, Polandia. Bagi mahasiswa magister dan doktor, ia membimbing riset tentang bagaimana warga miskin kota membangun dan mempertahankan ruang hidupnya: tenure dan kepemilikan informal, perbaikan kampung, hunian terjangkau, serta ketangguhan kota dari bawah. Pendekatannya memadukan etnografi ruang, pemetaan, dan analisis kebijakan, dan sangat relevan untuk program Kampung Tangguh Antroposen.</p></div></article><article class="dcard"><img src="foto/30_dr-ir-arif-wismadi.jpg" alt="Dr. Ir. Arif Wismadi, M.Sc."><div class="in">
+          <h3>Dr. Ir. Arif Wismadi, M.Sc.</h3><a class="em" href="mailto:wismadi@uii.ac.id">wismadi@uii.ac.id</a>
+          <div class="ed">S1 Arsitektur &amp; Perencanaan (UGM, 1992) · M.Sc. Geo-Information Management (ITC, Belanda, 2003) · Ph.D. Perencanaan Kota &amp; Wilayah dan Geo-Informasi (ITC, University of Twente, 2015)</div>
+          <p>Arif adalah perencana kota dan wilayah dengan pengalaman lebih dari tiga puluh tahun di bidang kebijakan infrastruktur dan fasilitas publik. Disertasinya di ITC, University of Twente, mengembangkan alokasi sumber daya berkeadilan untuk pembangunan infrastruktur, dengan indeks keadilan spasial dan sosial yang dipresentasikan di forum Stanford (IAMG, 2009). Ia terlibat dalam reformasi sektor transportasi, logistik, pos, dan telekomunikasi bersama Bank Dunia, ADB, USAID, ITU, ASEAN, dan UK PACT, serta dalam Integrated Regional Climate Lab North Jakarta bersama University of Duisburg-Essen (2020-2021). Ia praktisi TRIZ tersertifikasi level 3 internasional dan memimpin program Erasmus+ GITA dan ANGEL tentang kewirausahaan hijau. Bagi mahasiswa magister dan doktor, ia membimbing riset perencanaan infrastruktur dan fasilitas publik, pemodelan geo-informasi, keadilan spasial, serta inovasi sistematis.</p></div></article><article class="dcard"><img src="foto/31_syarifah-ismailiyah-al-athas.jpg" alt="Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D."><div class="in">
+          <h3>Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D.</h3><a class="em" href="mailto:syarifah.alathas@uii.ac.id">syarifah.alathas@uii.ac.id</a>
+          <div class="ed">S.T., M.T. (ITB) · Ph.D. Computational Architecture (University of Florida, Amerika Serikat)</div>
+          <p>Syarifah menyelesaikan doktor bidang arsitektur komputasional di University of Florida, Amerika Serikat. Ia menekuni BIM untuk keberlanjutan, optimasi termal parametrik modul material bimetal untuk bangunan hijau (2019), form-based code dalam pemodelan parametrik untuk kawasan pusaka (UIA Seoul, 2017), dan model adopsi BIM dalam pendidikan arsitektur (2020). Ia juga menulis bersama tentang tata bahasa desain (design grammar) dan pattern language untuk urbanisme desakota (Kongres UIA Kopenhagen, 2023). Dengan jejak dari workshop CAADRIA di Melbourne hingga pendidikan doktoral di AS, ia kini menjadi penggerak utama kapasitas komputasi research area. Bagi mahasiswa magister dan doktor, ia membimbing riset desain komputasional dan generatif, pemodelan berbasis aturan (shape grammar, form-based code), serta integrasi BIM dan simulasi kinerja dalam proses desain.</p></div></article><article class="dcard"><img src="foto/32_ir-hastuti-saptorini.jpg" alt="Ir. Hastuti Saptorini, M.A."><div class="in">
+          <h3>Ir. Hastuti Saptorini, M.A.</h3><a class="em" href="mailto:hastuti.saptorini@uii.ac.id">hastuti.saptorini@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.A. Housing Studies (University of Newcastle upon Tyne, Inggris)</div>
+          <p>Hastuti mengajar sejak 1988 dan menekuni studi perumahan sejak magister di University of Newcastle upon Tyne. Risetnya membahas placemaking di permukiman tepi sungai Yogyakarta (MATEC, 2019), pembangunan perumahan berimbang di Yogyakarta, keterjangkauan hunian, perilaku penghuni, desain biofilik (SHS Web of Conferences, 2018), dan ruang bermain anak. Ia meraih penghargaan makalah terbaik kedua (2016) dan juara kedua sayembara perencanaan ruang. Pengalamannya yang panjang menjadikannya mentor penting bagi dosen muda dalam riset berbasis komunitas. Bagi mahasiswa magister, ia dapat mendampingi riset tentang bagaimana warga menciptakan dan merawat tempat di lingkungannya, kebijakan dan keterjangkauan perumahan, serta desain ruang yang ramah anak, dengan metode observasi perilaku, wawancara, dan pemetaan partisipatif.</p></div></article><article class="dcard"><img src="foto/33_ir-rini-darmawati.jpg" alt="Ir. Rini Darmawati, M.T."><div class="in">
+          <h3>Ir. Rini Darmawati, M.T.</h3><a class="em" href="mailto:rini.darmawati@uii.ac.id">rini.darmawati@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Rini mengajar sejak 1987 dan menekuni hubungan perilaku manusia dengan lingkungan binaan. Risetnya membahas persepsi bermain anak di ruang publik permukiman (2018), persepsi ruang terbuka hijau sebagai media terapi bagi lansia (2018), kenyamanan pejalan kaki, serta peran jejaring pengelola sampah mandiri di tingkat komunitas (2021). Ia juga merancang partisi untuk PAUD Sekar Sari (2023). Bagi mahasiswa magister, bidang ini membuka riset desain inklusif lintas usia: bagaimana ruang mendukung tumbuh kembang anak, kesehatan dan kemandirian lansia, serta keselamatan dan kenyamanan pejalan kaki. Pendekatannya, observasi perilaku, survei persepsi, dan evaluasi pascahuni, menjadi dasar bagi topik Desain Inklusif &amp; Hak atas Kota yang dirajut bersama ahli hukum disabilitas dan psikologi.</p></div></article><article class="dcard"><img src="foto/34_m-galieh-gunagama.jpg" alt="M. Galieh Gunagama, S.T., M.Sc."><div class="in">
+          <h3>M. Galieh Gunagama, S.T., M.Sc.</h3><a class="em" href="mailto:galieh.gunagama@uii.ac.id">galieh.gunagama@uii.ac.id</a>
+          <div class="ed">S.T. (UII, 2009) · M.Sc. Arsitektur &amp; Perencanaan Pariwisata (UGM, 2014) · Program Doktor Arsitektur (UAJY, sejak 2025)</div>
+          <p>Galieh menekuni arsitektur digital, desain eksperimental dan komputasional, placemaking, serta perencanaan pariwisata. Disertasinya di Universitas Atma Jaya Yogyakarta memodelkan dinamika placemaking yang emergen di Alun-Alun Kidul Yogyakarta dengan agent-based modelling, mengkuantifikasi atribut kualitatif tempat beserta nilai sejarah dan mitosnya. Ia menulis tentang analisis sentimen konten pengguna untuk placemaking digital di Sumbu Filosofi Yogyakarta (2025), simulasi klien berbasis AI dan pengajaran AI dalam pendidikan arsitektur (2025-2026), serta kerangka blockchain untuk integritas karya desain (2026). Pada 2026 ia menjalani secondment riset di Széchenyi István Egyetem, Hongaria, dalam proyek Horizon Europe ODDEA. Ia memimpin Laboratorium Form and Place Making (2020-2025). Bagi mahasiswa magister, ia dapat mendampingi riset simulasi perilaku ruang, placemaking digital, dan AI dalam proses desain.</p></div></article><article class="dcard"><img src="foto/35_ariadi-susanto.jpg" alt="Ariadi Susanto, S.T., M.T."><div class="in">
+          <h3>Ariadi Susanto, S.T., M.T.</h3><a class="em" href="mailto:ariadi@uii.ac.id">ariadi@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.T. (Universitas Katolik Parahyangan)</div>
+          <p>Ariadi adalah arsitek teregistrasi IAI yang menekuni arsitektur digital, BIM, dan desain parametrik, serta anggota BIM Center of Excellence di UII. Ia turut menulis model adopsi BIM dalam pendidikan arsitektur (Journal of Design and Built Environment, 2020) dan meneliti karakter arsitektur malam di Jalan Letjen Soeprapto, Kota Lama Semarang (JARDS, 2019). Pengalamannya memimpin proyek rumah sakit, kampus, perumahan, dan lanskap (2010-2022) memberinya pemahaman langsung tentang bagaimana BIM dipakai di lapangan. Bagi mahasiswa magister, ia dapat mendampingi riset implementasi BIM dalam praktik dan pendidikan, otomasi desain berbasis parametrik, serta pengalaman visual kota di malam hari. Sebagai young researcher, ia berpotensi melanjutkan studi doktor di bidang konstruksi digital, yang kebutuhannya tumbuh pesat di industri arsitektur Indonesia.</p></div></article><article class="dcard"><img src="foto/36_stefy-prasasti-anggraini.jpg" alt="Stefy Prasasti Anggraini, S.T., M.Arch."><div class="in">
+          <h3>Stefy Prasasti Anggraini, S.T., M.Arch.</h3><a class="em" href="mailto:stefy.prasasti.anggraini@uii.ac.id">stefy.prasasti.anggraini@uii.ac.id</a>
+          <div class="ed">S.T. &amp; Profesi Arsitek (UII) · Magister (UGM)</div>
+          <p>Stefy menekuni placemaking dan urban design. Risetnya mencakup ruang publik virtual yang tumbuh di komunitas sketsa serta revitalisasi permukiman Tionghoa di Lasem, Jawa Tengah (bersama Laretna Adishakti, 2018). Ia terlibat dalam tim master plan pariwisata Pulau Sombori, survei RTBL Kotabaru, dan perancangan rumah tinggal di Lasem dan Yogyakarta, serta pernah masuk sepuluh besar sayembara toilet publik GBCI (2017). Bagi mahasiswa magister, ia dapat mendampingi riset tentang bagaimana komunitas, termasuk komunitas daring, membentuk rasa tempat, revitalisasi kawasan bersejarah berbasis komunitas, dan perencanaan kawasan wisata. Bidang ini menghubungkan research area K5 dengan K1 dan K4, dan cocok bagi mahasiswa yang tertarik pada pendekatan partisipatif dalam perancangan kota.</p></div></article><article class="dcard"><img src="foto/37_faiz-hamdi-suprahman.jpg" alt="Faiz Hamdi Suprahman, S.T., M.A."><div class="in">
+          <h3>Faiz Hamdi Suprahman, S.T., M.A.</h3><a class="em" href="mailto:faizsuprahman@uii.ac.id">faizsuprahman@uii.ac.id</a>
+          <div class="ed">S.T. (Universitas Sebelas Maret, 2011) · M.A. Architecture (China Academy of Art, Tiongkok, 2020)</div>
+          <p>Faiz menempuh magister di China Academy of Art di bawah bimbingan peraih Pritzker Wang Shu, dan meraih Silver Medal Lin Fengmian Award untuk karya akhir Intermediaries - Quzhou Community Center (2020). Risetnya menelaah peran kecerdasan buatan dalam proses desain arsitektur dan pembelajaran pemikiran desain berbasis AI (2025-2026), energi yang melekat pada prototipe dinding tanah padat (rammed earth, 2022), serta atmosfer spasial Masjid Nur Andakara berdasarkan kinerja bangunan (2025). Ia terlibat dalam teaching factory bambu Bamboo Scholae dan perancangan bangunan Pondok Pesantren Pandanaran, serta membimbing mahasiswa meraih juara pertama Bamboo Competition Guangzhou (2024) dan masuk lima besar Daikin Award (2025). Bagi mahasiswa magister, ia dapat mendampingi riset desain eksperimental, material tanah dan bambu, serta AI dalam proses desain.</p></div></article></div></div></section></main><main class="page" data-p="laboratorium"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Laboratorium</div>
+  <h1 class="disp">Laboratorium</h1>
+  <p>Empat laboratorium menopang studio, tugas akhir, dan penelitian dosen. Isi diambil dari situs arsitektur yang berjalan.</p>
+</div></div>
+<section><div class="wrap"><div class="labs"><article class="lab"><span class="mono">LRRR</span><h3>Laboratorium Reka Rupa dan Ruang</h3><p>Mengkaji sejarah, budaya, perilaku manusia, estetika, dan bentuk dalam arsitektur. Menyediakan studio 24 jam, peralatan dokumentasi karya, repositori, drone untuk pemetaan, dan pemotong laser. Menopang Studio Desain 1, Studio Desain Arsitektur 1, dan Adicita Rancang Ruang.</p></article><article class="lab"><span class="mono">LTKB</span><h3>Laboratorium Teknologi dan Kinerja Bangunan</h3><p>Meneliti kinerja bangunan, meliputi energi, kenyamanan, kesehatan, dan keselamatan. Bekerja dengan pengujian desain, simulasi komputer, jaringan sensor, dan pengukuran lapangan, pada skala bangunan maupun kawasan.</p></article><article class="lab"><span class="mono">LPAP</span><h3>Laboratorium Pemodelan Arsitektur dan Perkotaan</h3><p>Mendukung pembelajaran CAAD dan BIM, simulasi kinerja, serta literasi data. Peralatannya mencakup pemotong laser, CNC milling, pencetak dan pemindai 3D, dan kamera drone. Menopang mata kuliah BIM, Studio Desain 3, dan Integrated Project Delivery.</p></article><article class="lab"><span class="mono">LKBA</span><h3>Laboratorium Komunikasi Arsitektur dan Bisnis</h3><p>Mengembangkan kemampuan komunikasi rancangan dan pemahaman bisnis praktik arsitektur, dari presentasi karya sampai penyiapan praktik profesional.</p></article></div>
+  <p class="yearnote" style="margin-top:20px">Foto kegiatan laboratorium masih menunggu pasokan dari pengelola lab, sementara diganti bidang kosong.</p>
+</div></section></main><main class="page" data-p="layanan-studio"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Layanan Studio</div>
+  <h1 class="disp">Layanan Studio</h1>
+  <p>Fasilitas kerja mahasiswa arsitektur, dari studio tetap sampai konsultasi desain bagi masyarakat.</p>
+</div></div>
+<section><div class="wrap"><div class="labs"><article class="lab"><h3>Studio tetap</h3><p>Setiap mahasiswa memperoleh ruang kerja tetap sejak semester tiga, dari studio pra-tetap sampai studio tugas akhir, termasuk studio program profesi.</p></article><article class="lab"><h3>Studio 24 jam</h3><p>Ruang studio dapat dipakai di luar jam kuliah, termasuk untuk tugas mata kuliah lain.</p></article><article class="lab"><h3>Stasiun kerja</h3><p>Peralatan untuk membuat model skala kecil sampai nyata, uji bahan, dan penelitian teknologi bangunan.</p></article><article class="lab"><h3>Konsultasi desain</h3><p>Layanan konsultasi rancangan bagi masyarakat, dikerjakan bersama dosen dan mahasiswa.</p></article></div>
+  <p class="yearnote" style="margin-top:20px">Layanan program profesi dan magister menyusul pada tahap berikutnya.</p>
+</div></section></main><main class="page" data-p="tentang"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Tentang</div>
+  <h1 class="disp">Tentang program studi</h1>
+  <p>Profil singkat, jejak sejarah, dan rumusan visi misi yang masih menunggu pembaruan.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="labs">
+    <article class="lab"><span class="mono">Profil</span>
+      <h3>Berdiri sejak 1987</h3>
+      <p>Program studi arsitektur dibuka pada 9 November 1987 dan sejak 1994 menempati Kampus Terpadu UII di Jalan Kaliurang KM 14,5, Sleman. Pendidikan berjalan pada tiga program, sarjana, profesi arsitek, dan magister, dengan akreditasi Unggul dari BAN-PT serta akreditasi internasional KAAB untuk program sarjana dan profesi. Sejak 2026 program studi berada di bawah Fakultas Teknik Desain Inovasi.</p></article>
+    <article class="lab"><span class="mono">Sejarah</span>
+      <h3>Empat tonggak</h3>
+      <p>1987 program dibuka. 1994 pindah ke Kampus Terpadu. 2012 program profesi arsitek dimulai. 2020 akreditasi Unggul untuk sarjana dan profesi, serta akreditasi KAAB enam tahun.</p></article>
+  </div>
+  <div class="labs" style="margin-top:16px">
+    <article class="lab"><span class="mono">Visi</span><h3>Menunggu rumusan resmi</h3>
+      <p>Rumusan visi yang berlaku belum tersedia dalam berkas program studi. Halaman ini akan diisi setelah teks resmi disetujui, bukan dikarang sekarang.</p></article>
+    <article class="lab"><span class="mono">Misi</span><h3>Menunggu rumusan resmi</h3>
+      <p>Butir misi disusun bersama rumusan visi. Sampai itu tersedia, halaman ini menampilkan status apa adanya.</p></article>
+  </div>
+</div></section></main><main class="page" data-p="kabar"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Kabar</div>
+  <h1 class="disp">Kabar program studi</h1>
+  <p>Sepuluh catatan sejak September 2026, saat pergantian pimpinan fakultas. Sumbernya kanal resmi UII, FTDI, dan pemberitaan.</p>
+</div></div>
+<section><div class="wrap"><div class="newslist"><a class="nrow" href="https://ftdi.uii.ac.id/blog/ftdi-uii-raih-gold-gerakan-genting/" target="_blank" rel="noopener">
+      <div class="d">28 November 2026</div><div><h3>FTDI UII Raih Gold dalam Gerakan GENTING</h3><p>Penghargaan predikat Gold sebagai mitra perguruan tinggi dalam Gerakan Orang Tua Asuh Cegah Stunting.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/inbound-student-mobility-ftdi-uii-rotterdam-2026/" target="_blank" rel="noopener">
+      <div class="d">22 November 2026</div><div><h3>Inbound Student Mobility 2026 bersama Universitas Rotterdam</h3><p>Mahasiswa Rotterdam mempelajari infrastruktur, arsitektur, dan budaya Yogyakarta bersama mahasiswa dan dosen arsitektur.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/sekar-berpuisi-2026-arsitektur-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="d">14 November 2026</div><div><h3>Sekar Berpuisi 2026 di Ledok Sambi</h3><p>Mahasiswa arsitektur menggelar puisi dan eksplorasi seni di alam Ledok Sambi, Sleman.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/kuliah-umum-desain-regeneratif-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="d">4 November 2026</div><div><h3>Kuliah umum desain regeneratif, Magister Arsitektur</h3><p>Magister Arsitektur menghadirkan pakar Universitas Brawijaya untuk membahas arsitektur tropis dan kearifan lokal Nusantara.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/arsitektur-ftdi-uii-juara-3-archiweek-4-0/" target="_blank" rel="noopener">
+      <div class="d">31 Oktober 2026</div><div><h3>Juara 3 Archiweek 4.0, Universitas Multimedia Nusantara</h3><p>Tim mahasiswa arsitektur merancang ruang komunitas inovatif dan meraih juara tiga pada kompetisi nasional.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://www.uii.ac.id/uii-gelar-architectural-blue-ribbon-award-xvi-apresiasi-34-karya-terbaik-mahasiswa-arsitektur/" target="_blank" rel="noopener">
+      <div class="d">28 September 2026</div><div><h3>ABRA XVI, 34 karya terbaik mahasiswa arsitektur</h3><p>Architectural Blue Ribbon Award XVI digelar di Pusat Desain Industri Nasional, pameran terbuka sampai 6 Oktober 2026.</p>
+      <span class="src">UII</span></div></a><a class="nrow" href="https://cilacs.uii.ac.id/category/berita-kegiatan/" target="_blank" rel="noopener">
+      <div class="d">19 September 2026</div><div><h3>CEPT, 92 mahasiswa arsitektur ikuti asesmen bahasa Inggris</h3><p>Asesmen bahasa Inggris bagi mahasiswa reguler dan kelas internasional, sekaligus penjaringan kelas International Program.</p>
+      <span class="src">CILACS UII</span></div></a><a class="nrow" href="https://rri.co.id/yogyakarta/iptek/2741774/sakapari-ke-18-soroti-bisnis-arsitektur-masa-depan-era-value-based-approach" target="_blank" rel="noopener">
+      <div class="d">19 September 2026</div><div><h3>SAKAPARI ke-18, tantangan bisnis arsitektur masa depan</h3><p>Seminar dan pameran tahunan bersama perguruan tinggi mitra, mengangkat tema The Challenge of Future Architecture Business. 66 makalah diterima dan 23 karya dipamerkan.</p>
+      <span class="src">RRI Yogyakarta</span></div></a><a class="nrow" href="https://beritabernas.com/arsitek-perlu-beradaptasi-dengan-transformasi-teknologi-eksponensial/" target="_blank" rel="noopener">
+      <div class="d">18 September 2026</div><div><h3>Transformasi FTSP menjadi FTDI</h3><p>Fakultas Teknik Sipil dan Perencanaan resmi berganti nama menjadi Fakultas Teknik Desain Inovasi.</p>
+      <span class="src">Berita Bernas</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/ftdi-uii-sambut-535-mahasiswa-baru-teguhkan-komitmen-membangun-masa-depan-berkelanjutan/" target="_blank" rel="noopener">
+      <div class="d">2 September 2026</div><div><h3>102 mahasiswa baru arsitektur, bagian dari 535 mahasiswa FTDI</h3><p>Penerimaan mahasiswa baru tahun akademik 2026/2027, terdiri atas 95 mahasiswa reguler dan tujuh mahasiswa kelas internasional.</p>
+      <span class="src">FTDI UII</span></div></a></div></div></section></main><main class="page" data-p="kontak"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Beranda</a> / Kontak</div>
+  <h1 class="disp">Kontak dan lokasi</h1>
+  <p>Alamat, surel, dan kanal resmi program studi.</p>
+</div></div>
+<section><div class="wrap"><div class="labs">
+  <article class="lab"><span class="mono">Alamat</span>
+    <h3>Gedung Mohammad Natsir, lantai 1</h3>
+    <p>Program Studi Arsitektur<br>Fakultas Teknik Desain Inovasi, Universitas Islam Indonesia<br>Jalan Kaliurang KM 14,5, Sleman, Yogyakarta 55584</p>
+    <p style="margin-top:10px">Telepon +62 274 896440 ext. 3238<br>Faksimile +62 274 895330<br><a href="mailto:architecture@uii.ac.id">architecture@uii.ac.id</a></p>
+  </article>
+  <article class="lab"><span class="mono">Kanal resmi</span>
+    <h3>Ikuti kegiatan studio</h3>
+    <p>Instagram <a href="https://www.instagram.com/architecture.uii/" target="_blank" rel="noopener">@architecture.uii</a><br>
+       Facebook <a href="https://www.facebook.com/arsitekturuii/" target="_blank" rel="noopener">arsitekturuii</a><br>
+       YouTube <a href="https://www.youtube.com/@uiiyogyakarta" target="_blank" rel="noopener">UII Yogyakarta</a></p>
+    <p style="margin-top:10px"><a href="https://maps.google.com/?q=Universitas+Islam+Indonesia+Kaliurang" target="_blank" rel="noopener">Buka peta kampus</a></p>
+  </article>
+</div>
+<p class="yearnote" style="margin-top:20px">Jam layanan dan kontak person menyusul dari sekretariat.</p>
+</div></section></main><main class="page" data-p="segera">
+<div class="uc">
+  <figure class="ucfig"><img src="foto/situs_studio_maket.jpg" alt="Maket dan gambar kerja di studio tugas akhir">
+    <figcaption>Studio tugas akhir, tempat maket dan gambar kerja disusun.</figcaption></figure>
+  <div class="ucbody">
+    <h1>Halaman ini sedang disiapkan</h1>
+    <p>Bagian ini belum dibuka. Isinya sedang disusun bersama program studi, jadi belum ada yang bisa dibaca di sini. Halaman yang sudah siap tetap bisa dibuka dari menu di atas.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Daftar sekarang</a>
+  </div>
+</div>
+</main><footer><div class="wrap"><div class="cols">
+  <div><b>Program Studi Arsitektur</b>
+    <p>Fakultas Teknik Desain Inovasi<br>Universitas Islam Indonesia<br>Jalan Kaliurang KM 14,5, Sleman</p></div>
+  <div><b>Halaman</b><p><a href="#beranda" data-go="beranda">Beranda</a><a href="#pimpinan" data-go="pimpinan">Pimpinan</a><a href="#dosen" data-go="dosen">Dosen</a><a href="#laboratorium" data-go="laboratorium">Laboratorium</a><a href="#akademik" data-go="akademik">Akademik</a><a href="#tentang" data-go="tentang">Tentang</a><a href="#kabar" data-go="kabar">Kabar</a><a href="#kontak" data-go="kontak">Kontak</a><a href="#fasilitas" data-go="fasilitas">Fasilitas</a><a href="#riset" data-go="riset">Riset dan publikasi</a><a href="#kerjasama" data-go="kerjasama">Kerja sama</a><a href="#layanan-studio" data-go="layanan-studio">Layanan Studio</a><a href="#kurikulum" data-go="kurikulum">Kurikulum dan SKS</a><a href="#layanan-mahasiswa" data-go="layanan-mahasiswa">Layanan mahasiswa</a><a href="#beasiswa" data-go="beasiswa">Beasiswa</a><a href="#akreditasi" data-go="akreditasi">Akreditasi</a><a href="#alumni" data-go="alumni">Alumni</a></p></div>
+</div>
+<p class="cp">© 2026 Program Studi Arsitektur, Universitas Islam Indonesia.</p>
+</div></footer><div class="pop" id="pop-id" hidden>
+  <div class="popbox" role="dialog" aria-modal="true" aria-labelledby="popt-id">
+    <button class="popx" aria-label="Tutup">&times;</button>
+    <div class="mono">Penerimaan 2026/2027</div>
+    <h3 id="popt-id">Masih memilih? Mulai dari PMB.</h3>
+    <p>Pendaftaran, jadwal seleksi, dan biaya resmi diurus PMB UII. Situs prodi menjelaskan program dan kehidupan studio, tanpa menyalin angka biaya.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Daftar sekarang <span aria-hidden="true">&#8599;</span></a>
+    <button class="later">Nanti saja</button>
+  </div>
+</div></div><div class="lang-wrap" id="lang-en"><main class="page on" data-p="beranda">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="mono">Department of Architecture, Faculty of Engineering, Design, and Innovation</div>
+    <h1 class="disp" style="font-size:clamp(34px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em;margin:14px 0 10px">
+      <span class="rot"><span class="rl on">Design the spaces people use every day.</span><span class="rl">Learn architecture from the first sketch to the built work.</span><span class="rl">Read the city, then turn it into a design.</span><span class="rl">Studios, laboratories, and practising lecturers await you.</span><span class="rl">Start with the bachelor program, continue to the architect profession.</span><span class="rl">Work on real projects from the first semesters.</span><span class="rl">Three study programs, one professional destination.</span><span class="rl">Student work begins with real problems in the field.</span><span class="rl">Visit our studio and see how students work.</span><span class="rl">Admission is open. Take the first step here.</span></span></h1>
+    <p style="max-width:52ch;margin:18px 0 24px;font-size:15.5px;line-height:1.65;color:#e2e9ff">
+      An architecture department offering bachelor, professional, and master programs, on the Kaliurang campus, Sleman.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Enroll now</a>
+    <a class="btn ghost" href="#tentang" data-go="tentang" style="margin-left:8px">Explore the department</a>
+    <div class="rotctl"><div class="dots"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div></div>
+  </div>
+  <div class="frame"><div class="g2"></div><div class="g1"></div>
+    <div class="idx">STUDIO 01 / 2026</div><div class="tag">Photo slot · studio work</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="mono">Three ways in</span><h2>Where to begin</h2></div>
+  <div class="tiles">
+    <a class="t big" href="https://pmb.uii.ac.id" target="_blank" rel="noopener"><div><h3>Prospective students</h3><p>Entry routes, schedule, and requirements</p></div><div class="go">Open the admission portal →</div></a>
+    <a class="t" href="#pimpinan" data-go="pimpinan"><div><h3>Leadership and faculty</h3><p>Who teaches and supervises</p></div><div class="go">View →</div></a>
+    <a class="t gold" href="#laboratorium" data-go="laboratorium"><div><h3>Studios and laboratories</h3><p>Where students work every day</p></div><div class="go">View →</div></a>
+  </div>
+</div></section>
+
+<section style="background:var(--paper)"><div class="wrap">
+  <div class="shead"><span class="mono">Studio life</span><h2>Student work does not stop in class</h2>
+  <p>What happens in the studio, in the field, and on stage.</p></div>
+  <div class="news"><a class="card" href="https://ftdi.uii.ac.id/blog/ftdi-uii-raih-gold-gerakan-genting/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-28</span><h3>FTDI UII receives Gold for its role in the GENTING stunting prevention program.</h3>
+      <p>Gold recognition as a university partner in the national stunting prevention program.</p></div></a><a class="card" href="https://ftdi.uii.ac.id/blog/inbound-student-mobility-ftdi-uii-rotterdam-2026/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-22</span><h3>Inbound Student Mobility 2026 with Rotterdam University</h3>
+      <p>Rotterdam students studied Yogyakarta&#x27;s infrastructure, architecture, and culture with our students and lecturers.</p></div></a><a class="card" href="https://ftdi.uii.ac.id/blog/sekar-berpuisi-2026-arsitektur-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="ph"><i></i></div><div class="body"><span class="mono">2026-11-14</span><h3>Sekar Berpuisi 2026 at Ledok Sambi</h3>
+      <p>Architecture students staged poetry and art exploration in the Ledok Sambi landscape, Sleman.</p></div></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="mono">Latest news</span><h2>Department news</h2>
+  <a href="#kabar" data-go="kabar" style="margin-left:auto;font-size:13px;color:var(--navy)">All news →</a></div>
+</div></section>
+</main><main class="page" data-p="pimpinan"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / Leadership</div>
+  <h1 class="disp">Program leadership</h1>
+  <p>Eight positions for the 2026–2030 term, four program leaders and four laboratory heads, following the faculty leadership page of 2026 and the UII leadership and management page.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="pgrid"><article class="pcard"><img src="foto/01_assoc-prof-arif-budi-sholihah.jpg" alt="Arif Budi Sholihah, S.T., M.Sc., Ph.D."><div>
+          <div class="role">Head of the Bachelor Program in Architecture</div><h3>Arif Budi Sholihah, S.T., M.Sc., Ph.D.</h3>
+          <a href="mailto:arif.sholihah@uii.ac.id">arif.sholihah@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Gadjah Mada (B.Arch.) · Universiti Teknologi Malaysia (M.Sc.) · University of Nottingham, UK (Ph.D.)</p></div></article><article class="pcard"><img src="foto/15_johanita-anggia-rini.jpg" alt="Johanita Anggia Rini, S.T., M.T., Ph.D."><div>
+          <div class="role">Secretary of the Bachelor Program in Architecture</div><h3>Johanita Anggia Rini, S.T., M.T., Ph.D.</h3>
+          <a href="mailto:johanita@uii.ac.id">johanita@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Gadjah Mada (B.Arch.) · Institut Teknologi Bandung (M.T.) · Fatih Sultan Mehmet Vakıf University, Turkey (Ph.D., 2021)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/10_assoc-prof-dr-yulianto-purwono-prihatmaji.jpg" alt="Dr. Ar. Yulianto Purwono Prihatmaji, S.T., M.T., IPM., IAI."><div>
+          <div class="role">Head of the Architect Professional Program</div><h3>Dr. Ar. Yulianto Purwono Prihatmaji, S.T., M.T., IPM., IAI.</h3>
+          <a href="mailto:prihatmaji@uii.ac.id">prihatmaji@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Islam Indonesia (B.Arch.) · Institut Teknologi Bandung (M.T.) · Kyoto University, Japan (Dr., Sustainable Humanosphere)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/02_dr-ir-revianto-budi-santosa.jpg" alt="Dr. Ir. Revianto Budi Santosa, M.Arch."><div>
+          <div class="role">Head of the Master Program in Architecture</div><h3>Dr. Ir. Revianto Budi Santosa, M.Arch.</h3>
+          <a href="mailto:revianto@uii.ac.id">revianto@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Gadjah Mada (B.Arch., 1991) · McGill University, Canada (M.Arch., 1997) · Institut Teknologi Sepuluh Nopember (Doctor of Architecture, 2017)</p></div></article></div><hr class="pdiv"><div class="pgrid"><article class="pcard"><img src="foto/36_stefy-prasasti-anggraini.jpg" alt="Stefy Prasasti Anggraini, S.T., M.Arch."><div>
+          <div class="role">Head of the Laboratory of Form and Place Making</div><h3>Stefy Prasasti Anggraini, S.T., M.Arch.</h3>
+          <a href="mailto:stefy.prasasti.anggraini@uii.ac.id">stefy.prasasti.anggraini@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Islam Indonesia (B.Arch. and Architect Professional) · Universitas Gadjah Mada (Master)</p></div></article><article class="pcard"><img src="foto/37_faiz-hamdi-suprahman.jpg" alt="Faiz Hamdi Suprahman, S.T., M.A."><div>
+          <div class="role">Head of the Laboratory of Architectural Modeling and Urbanism</div><h3>Faiz Hamdi Suprahman, S.T., M.A.</h3>
+          <a href="mailto:faizsuprahman@uii.ac.id">faizsuprahman@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Sebelas Maret (B.Arch., 2011) · China Academy of Art, China (M.A. Architecture, 2020)</p></div></article><article class="pcard"><img src="foto/31_syarifah-ismailiyah-al-athas.jpg" alt="Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D."><div>
+          <div class="role">Head of the Laboratory of Architectural Communication and Business</div><h3>Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D.</h3>
+          <a href="mailto:syarifah.alathas@uii.ac.id">syarifah.alathas@uii.ac.id</a>
+          <p><b>Academic background</b><br>Institut Teknologi Bandung (B.Arch., M.T.) · University of Florida, USA (Ph.D. Computational Architecture)</p></div></article><article class="pcard"><img src="foto/09_prof-dr-ar-noor-cholis-idham.jpg" alt="Prof. Dr. Ar. Noor Cholis Idham, IAI"><div>
+          <div class="role">Head of the Laboratory of Building Performance and Technology</div><h3>Prof. Dr. Ar. Noor Cholis Idham, IAI</h3>
+          <a href="mailto:idham@uii.ac.id">idham@uii.ac.id</a>
+          <p><b>Academic background</b><br>Universitas Islam Indonesia (B.Arch., 1995) · Eastern Mediterranean University, Turkey (M.Arch., 2006) · Eastern Mediterranean University, Turkey (Ph.D., 2011)</p></div></article></div>
+</div></section></main><main class="page" data-p="dosen"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / Faculty</div>
+  <h1 class="disp">Faculty members</h1>
+  <p>Thirty-seven lecturers, with their fields of study and academic backgrounds. Not yet grouped by research topic.</p>
+</div></div>
+<section><div class="wrap"><div class="dgrid"><article class="dcard"><img src="foto/01_assoc-prof-arif-budi-sholihah.jpg" alt="Assoc. Prof. Arif Budi Sholihah, S.T., M.Sc., Ph.D."><div class="in">
+          <h3>Assoc. Prof. Arif Budi Sholihah, S.T., M.Sc., Ph.D.</h3><a class="em" href="mailto:arif.sholihah@uii.ac.id">arif.sholihah@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Sc. (Universiti Teknologi Malaysia) · Ph.D. (University of Nottingham, UK)</div>
+          <p>Arif studies urban heritage, both tangible (buildings, streets, public spaces) and intangible (festivals, traditions, everyday activities), in the historic Islamic districts of Indonesia. His doctoral thesis at the University of Nottingham and subsequent publications examine the role of traditional festivals, the quality of traditional streets, the street image of Pecinan (Chinatown quarters), and informal street activities as guardians of a city&#x27;s cultural identity. His research received a Best Paper award at the AicE-Bs conference (Asian Conference on Environment-Behaviour Studies, 2016), and his network extends to the National University of Singapore, Universiti Malaya and the University of Nottingham. He guides postgraduate students on how everyday life shapes and sustains the meaning of historic districts, using behavioural observation, activity mapping and street-quality assessment. The field suits anyone who wishes to work at the intersection of conservation, urban design and cultural studies.</p></div></article><article class="dcard"><img src="foto/02_dr-ir-revianto-budi-santosa.jpg" alt="Dr. Ir. Revianto Budi Santosa, M.Arch."><div class="in">
+          <h3>Dr. Ir. Revianto Budi Santosa, M.Arch.</h3><a class="em" href="mailto:revianto@uii.ac.id">revianto@uii.ac.id</a>
+          <div class="ed">B.Arch. (UGM, 1991) · M.Arch. (McGill University, Canada, 1997) · Doctorate in Architecture (ITS, 2017)</div>
+          <p>Revianto is an architectural historian and theorist who reads houses, mosques and cities as cultural texts. He is the author and chief editor of the Encyclopaedia of Indonesian Islamic Architecture (three volumes, Ministry of Religious Affairs, 2024), and wrote Omah: Reading the Meaning of the Javanese House (omah is Javanese for &#x27;house&#x27;), Kudus: A Piece of Jerusalem in Java (2019) and The Special Status of Yogyakarta from an Architectural Perspective (2022). Since 2015 he has chaired the Yogyakarta City Cultural Heritage Council and he sits on the Sleman Regency heritage expert team. His conservation work covers the Sunan Kudus Mosque district, the Al Wustho Mosque of the Mangkunegaran court in Surakarta, the Kotagede living museum, and the Langgar Kidul prayer house and the school founded by KH Ahmad Dahlan, founder of the Muhammadiyah movement (2026). For master&#x27;s and doctoral students he opens research on spatial meaning and symbolism, the history of Islamic architecture in the Indonesian archipelago (Nusantara), and value-based conservation, using hermeneutics, historiography and area studies.</p></div></article><article class="dcard"><div class="nofoto" style="height:230px">PHOTO TO FOLLOW</div><div class="in">
+          <h3>Dr.-Ing. Putu Ayu Pramanasari Agustiananda, S.T., M.A.</h3><a class="em" href="mailto:agustiananda@uii.ac.id">agustiananda@uii.ac.id</a>
+          <div class="ed">S.T. (Universitas Indonesia) · M.A. World Heritage Studies (BTU Cottbus, Germany) · Dr.-Ing. (Bauhaus-Universität Weimar)</div>
+          <p>Putu studied World Heritage Studies at BTU Cottbus on a DAAD (German Academic Exchange Service) scholarship and earned her doctorate at the Bauhaus-Universität Weimar. Her focus is heritage management and urban conservation, how local governments, communities and owners share responsibility for historic districts. Her book Cultural Heritage and Urban Conservation in Indonesia: Surakarta (2014) and her research on the adaptive reuse of heritage buildings place her between conservation policy and design practice. She is also involved in studies of inclusive evacuation routes in dense neighbourhoods using space syntax analysis. For master&#x27;s and doctoral students she opens research on heritage governance and policy, the reuse of historic buildings and the safety of historic districts, using policy analysis, stakeholder analysis and spatial analysis. Her experience in Germany serves as a bridge for European-Southeast Asian research collaboration.</p></div></article><article class="dcard"><img src="foto/04_dr-ir-ahmad-saifudin-mutaqi.jpg" alt="Dr. Ir. Ahmad Saifudin Mutaqi, M.T."><div class="in">
+          <h3>Dr. Ir. Ahmad Saifudin Mutaqi, M.T.</h3><a class="em" href="mailto:ahmadsaifudin@uii.ac.id">ahmadsaifudin@uii.ac.id</a>
+          <div class="ed">Bachelor of Architecture (UGM, 1987) · Master of Architecture (UGM, 1994) · Doctorate in Architecture, digital architecture concentration (Soegijapranata Catholic University, 2025)</div>
+          <p>Mutaqi combines long experience as a practising architect with doctoral research in digital architecture. His main case is the restoration of Candi Kimpulan, a 9th-10th-century Hindu temple discovered buried beneath the UII campus library: he has developed digital reconstruction, Heritage-BIM (Building Information Modelling applied to historic structures) and virtual reality for buried temples, published among others in Scopus-indexed journals (ARTEKS, 2026; IJCE and CEA, 2025). He also researches the economic valuation of heritage, participatory funding for conservation and heritage-sensitive lean construction, and wrote Architectural Business Management (2023) and Architecture Neo-Nusantara (2022). His practice portfolio includes hospitals, schools, hotels and offices. He supervises master&#x27;s and doctoral research on technology-based conservation (HBIM, VR, photogrammetry), heritage economics and financing, and architectural project management, fields that link research area K1 with K4 and K5.</p></div></article><article class="dcard"><img src="foto/05_ir-toni-kunto-wibisono.jpg" alt="Ir. Toni Kunto Wibisono, M.T."><div class="in">
+          <h3>Ir. Toni Kunto Wibisono, M.T.</h3><a class="em" href="mailto:tony.kunto@uii.ac.id">tony.kunto@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Toni combines design practice with research on revitalising historic buildings. His work on a heritage building in the Kotabaru district of Yogyakarta received a Special Mention in the IAI Award (Ikatan Arsitek Indonesia, the Indonesian Institute of Architects, 2019), and his portfolio includes the Tembi Cultural House, Clemie Huis, and the Faculty of Islamic Studies building and Faculty of Business and Economics cafeteria at UII. His research covers the revitalisation of Indies buildings (Dutch colonial-era architecture blending European and local elements) through new office functions (JARDS, 2020) and infill design in the limasan, a Javanese house type with a hipped roof. He offers master&#x27;s and doctoral students a practice-based (research-by-design) perspective: how old buildings receive new uses without losing their value, how new buildings sit contextually in heritage areas, and how design decisions are tested against heritage regulations.</p></div></article><article class="dcard"><img src="foto/06_ir-supriyanta.jpg" alt="Ir. Supriyanta, M.Si."><div class="in">
+          <h3>Ir. Supriyanta, M.Si.</h3><a class="em" href="mailto:supriyanta@uii.ac.id">supriyanta@uii.ac.id</a>
+          <div class="ed">Ir. Architecture (UGM) · M.Si. Environmental Science (UGM)</div>
+          <p>With a background in architecture and environmental science, Supriyanta examines the relationship between Islamic values and space. His publications discuss Islamic values in the spatial functions of traditional Javanese architecture (Journal of Islamic Architecture, 2016) and sustainable development based on Qur&#x27;anic values. He has also studied the thermal effect of hard paving in the Malioboro district, Yogyakarta&#x27;s main commercial street, and, with Noor Cholis Idham, updated the risk levels of resettlement housing around the Mount Merapi volcano (ICONARP, 2024). His design work includes buildings for the Ibnu Juraimi pesantren (Islamic boarding school). For master&#x27;s and doctoral students he opens research on the epistemology of Islamic architecture, how values and teachings are translated into spatial order, and on urban thermal environments. This combination makes him a link between research areas K1, K2 and K3.</p></div></article><article class="dcard"><img src="foto/07_aryo-akbar-aldiansyah.jpg" alt="Aryo Akbar Aldiansyah, S.T., M.Arch."><div class="in">
+          <h3>Aryo Akbar Aldiansyah, S.T., M.Arch.</h3><a class="em" href="mailto:aryo.akbar.aldiansyah@uii.ac.id">aryo.akbar.aldiansyah@uii.ac.id</a>
+          <div class="ed">S.T., M.Arch. (UGM)</div>
+          <p>Aryo works on the history and theory of Indonesian architecture across a wide range: vernacular, cross-cultural, modern and postmodern. His study of the settlement morphology of Sekoja in Jambi, Sumatra, reflects his interest in how settlements grow and change over time. Through internal grants he has also developed game-engine-based virtual tours and prototypes of mobile homes and public toilets, so that historical research does not stop in the archive but reaches young audiences through digital media. For master&#x27;s students he can be a research partner in settlement morphology, documentation of cross-cultural architecture and digital visualisation of heritage. As a young researcher he is well positioned to pursue a doctorate in Indonesian architectural history and the digital humanities.</p></div></article><article class="dcard"><img src="foto/08_ir-munichy-b-edrees.jpg" alt="Ir. Munichy B. Edrees, M.Arch.  ◆"><div class="in">
+          <h3>Ir. Munichy B. Edrees, M.Arch.  ◆</h3><a class="em" href="mailto:munichy@uii.ac.id">munichy@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Arch. (University of the Philippines)</div>
+          <p>Munichy is an emeritus lecturer with a long record in the study of Islamic and Nusantara (Indonesian archipelago) architecture at UII, holding a master&#x27;s degree in architecture from the University of the Philippines. In the research area structure he is proposed as advisor and mentor: safeguarding continuity of values, experience and institutional memory across generations of UII architecture lecturers. For postgraduate students, an advisor of this kind is valuable for understanding the intellectual history of architecture at UII itself, how ideas of Islamic and Nusantara architecture grew on this campus, and as a source for oral-history research on architectural education in Indonesia. [Details of research, publications and works are to be completed by the lecturer before this profile is used for promotion.]</p></div></article><article class="dcard"><img src="foto/09_prof-dr-ar-noor-cholis-idham.jpg" alt="Prof. Dr. Ar. Noor Cholis Idham, IAI"><div class="in">
+          <h3>Prof. Dr. Ar. Noor Cholis Idham, IAI</h3><a class="em" href="mailto:idham@uii.ac.id">idham@uii.ac.id</a>
+          <div class="ed">S.T. (UII, 1995) · M.Arch. (Eastern Mediterranean University, 2006) · Ph.D. (Eastern Mediterranean University, 2011)</div>
+          <p>Idham is a professor of architecture and disaster mitigation. His doctoral research at Eastern Mediterranean University developed a rapid visual screening procedure for the earthquake vulnerability of non-engineered vernacular houses (houses built without formal engineering design) in Java. This grew into a body of research on housing safety, temporary shelters after the 2018 Palu-Sigi earthquake in Central Sulawesi, and the risk of resettlement housing around Mount Merapi. He has written more than ten books, including Principles of Earthquake-Resistant Architectural Design (2014), Architecture and Thermal Comfort (2016), Dome Architecture and Its Configurations (2020, 2023) and Designing a Safe High-Rise Residential Building in War Zones (2026), and has published in Frontiers of Architectural Research. He serves on KAAB (Korea Architectural Accrediting Board) international accreditation panels and as a national assessor of lecturers&#x27; academic ranks. He supervises research on building vulnerability, evacuation simulation, climate adaptation of vernacular architecture and humanitarian architecture.</p></div></article><article class="dcard"><img src="foto/10_assoc-prof-dr-yulianto-purwono-prihatmaji.jpg" alt="Assoc. Prof. Dr. Yulianto Purwono Prihatmaji, S.T., M.T.  ◆"><div class="in">
+          <h3>Assoc. Prof. Dr. Yulianto Purwono Prihatmaji, S.T., M.T.  ◆</h3><a class="em" href="mailto:prihatmaji@uii.ac.id">prihatmaji@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.T. (ITB) · Dr. Sustainable Humanosphere (Kyoto University, Japan)</div>
+          <p>Yulianto earned his doctorate at Kyoto University in Sustainable Humanosphere, focusing on timber construction. His research traces the joints and structural systems of vernacular timber buildings in Java, Batak (North Sumatra), Toraja (South Sulawesi), Sumba, Nias and Besemah (South Sumatra), and the seismic vulnerability of timber buildings. He has also developed a bamboo truss of the gapit type (a clamped-member joint) and studied the adaptability of hospital architecture. He received a British Council Newton Fund Researcher Links award (2016) and wrote Construction and Building Materials and Participatory Design of Pesantren Architecture (2024; a pesantren is an Islamic boarding school), with links to Kyoto University, the University of Nottingham and the Architectural Institute of Japan. He supervises research on timber and bamboo construction technology, seismic performance of traditional buildings and participatory design, combining laboratory testing, field surveys and community engagement.</p></div></article><article class="dcard"><img src="foto/11_dr-jarwa-prasetya-sih-handoko.jpg" alt="Dr. Jarwa Prasetya Sih Handoko, S.T., M.Sc."><div class="in">
+          <h3>Dr. Jarwa Prasetya Sih Handoko, S.T., M.Sc.</h3><a class="em" href="mailto:jarwa.prasetya@uii.ac.id">jarwa.prasetya@uii.ac.id</a>
+          <div class="ed">S.T., M.Sc., Dr. (UGM, 2023)</div>
+          <p>Jarwa studies how housing changes and adapts to its occupants&#x27; needs. His doctoral thesis at UGM and related publications discuss changes in spatial configuration as a form of residential adaptation and a theoretical framework for sustainable housing in Indonesia (2022). He has also written on bioclimatic design principles for tropical climates and studied rainwater harvesting in public rental flats (Springer book chapter, 2017), and is involved in studies of social sustainability in traditional Javanese settlements and vernacular adaptation for thermal energy. A registered architect and Greenship Professional (the green building rating credential of the Green Building Council Indonesia), he also designs mosques and educational buildings. For master&#x27;s and doctoral students he opens research on the adaptation and transformation of housing, sustainable and affordable housing, and housing resilience to climate change, using case studies, spatial analysis and building performance evaluation.</p></div></article><article class="dcard"><img src="foto/12_muhammad-kholif-lir-widyoputro.jpg" alt="Muhammad Kholif Lir Widyoputro, S.T., M.Sc."><div class="in">
+          <h3>Muhammad Kholif Lir Widyoputro, S.T., M.Sc.</h3><a class="em" href="mailto:kholif@uii.ac.id">kholif@uii.ac.id</a>
+          <div class="ed">B.Arch. and Architect Professional (UII, 2012-2013) · M.Sc. Urban Design (UGM, 2016)</div>
+          <p>Kholif is a lecturer, architect, urban planner and tourism planner. He teaches Materials and Construction, Building Infrastructure and Integrated Building Technology, and has led research on modular architectural panel types (2023) and on the influence of architectural design on culinary business models. He also took part in big-data analysis to identify potential locations for subsidised housing. His master&#x27;s thesis examined residents&#x27; attachment to place in the riverbank settlements of the Winongo River, Yogyakarta. He is a certified TRIZ Practitioner (TRIZ is a systematic method for inventive problem solving; Kuala Lumpur, 2024), trained in GIS (geographic information systems) and parametric design (Istanbul, 2023), and has more than ten years&#x27; experience in multidisciplinary teams on infrastructure and public services, including the regional tourism master plan for Merauke Regency, Papua. He can support master&#x27;s research on modular and prefabricated architecture for post-disaster recovery, the circular economy of building materials, and GIS and big data in development decisions.</p></div></article><article class="dcard"><img src="foto/13_prof-dr-ir-sugini.jpg" alt="Prof. Dr. Ir. Sugini, M.T., IAI, GP  ◆"><div class="in">
+          <h3>Prof. Dr. Ir. Sugini, M.T., IAI, GP  ◆</h3><a class="em" href="mailto:sugini@uii.ac.id">sugini@uii.ac.id</a>
+          <div class="ed">Ir., M.T., Dr. (UGM)</div>
+          <p>Sugini is an expert in building science and building performance. Her research centres on thermal comfort and passive ventilation in hot-humid tropical climates, particularly sloped and vertical solar chimneys (shafts heated by the sun that draw air through a building) for dense low-cost housing (Journal of Design and Built Environment, 2021; 2019), as well as recycled building components and interlocking bricks. She has also assessed the sustainability of the vernacular Bugis house of South Sulawesi and supervised research on daylighting in traditional Acehnese houses using climate-based daylight modelling. She has written seven books, designed more than a dozen buildings and has consistently been rated an outstanding lecturer. As top researcher of this research area she now also oversees research on materials and structures, including bamboo and vernacular structures. She supervises experimental and simulation-based research on thermal, ventilation, lighting and material performance, through field measurement, model testing and computational simulation, around one central question: how people&#x27;s housing can be healthy, comfortable and energy-efficient.</p></div></article><article class="dcard"><img src="foto/14_aisyah-zakiah.jpg" alt="Aisyah Zakiah, S.T., M.Arch., Ph.D."><div class="in">
+          <h3>Aisyah Zakiah, S.T., M.Arch., Ph.D.</h3><a class="em" href="mailto:aisyah.zakiah@uii.ac.id">aisyah.zakiah@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Arch. (University of Melbourne, Australia) · Ph.D. computational focus (University College London, UK)</div>
+          <p>Aisyah completed a doctorate in computation at University College London (UCL) after a master&#x27;s degree at the University of Melbourne. She researches building energy and urban energy systems, building-integrated photovoltaics (BIPV, solar panels built into the building envelope), multi-objective optimisation and generative design. Her work includes estimating BIPV potential on tropical campus buildings, analysing energy-efficient house layouts in tropical climates (DIMENSI, 2020) and examining barriers to green housing in Indonesia. As managing editor of JARDS she helps build the department&#x27;s publication ecosystem. For master&#x27;s and doctoral students she opens data- and simulation-driven research on building performance: energy modelling, solar potential analysis, design optimisation against multiple criteria, and net-zero roadmaps for campuses or districts. Her expertise forms a natural bridge between research areas K3 and K5.</p></div></article><article class="dcard"><img src="foto/15_johanita-anggia-rini.jpg" alt="Johanita Anggia Rini, S.T., M.T., Ph.D."><div class="in">
+          <h3>Johanita Anggia Rini, S.T., M.T., Ph.D.</h3><a class="em" href="mailto:johanita@uii.ac.id">johanita@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.T. (ITB) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turkey, 2021)</div>
+          <p>Johanita studies the relationship between structure, construction and form in Indonesian vernacular architecture. Her doctorate in Turkey produced a study of the structural performance and construction phases of the rumah gadang, the Minangkabau longhouse of West Sumatra (2021). She has also traced the structural development of limasan and joglo houses (Javanese house types with hipped and stepped-pyramid roofs) after the 2006 Yogyakarta earthquake, changes in building behaviour after the earthquake, and changes in roofing materials of joglo houses in Banyumas, Central Java (2026). Five years of study in Istanbul gave her a cross-cultural perspective, and her practice includes mosques, schools and healthcare facilities. Having joined the Building Science, Materials &amp; Performance research area, she strengthens its structural and material dimension. She supervises research on traditional building structures, transformations of materials and construction techniques, and vernacular structural performance, using measured surveys, structural analysis and interviews with builders and homeowners.</p></div></article><article class="dcard"><img src="foto/16_dyah-hendrawati.jpg" alt="Dyah Hendrawati, S.T., M.Sc."><div class="in">
+          <h3>Dyah Hendrawati, S.T., M.Sc.</h3><a class="em" href="mailto:dyahhendrawati@uii.ac.id">dyahhendrawati@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.Sc. (UGM)</div>
+          <p>Dyah researches green building, tropical architecture, energy efficiency and renewable energy. Her work covers the performance of natural ventilation in schools during the pandemic (2021), water as a means of controlling microclimate, thermal comfort and building resilience. She wrote the book Kendali SADA (UII Press, 2021) and holds the Greenship Professional credential of the Green Building Council Indonesia (GBCI), and has guided students to register intellectual property. As head of laboratory she knows the measurement and equipment side of building performance research. She can support master&#x27;s research based on field measurement and post-occupancy evaluation: air quality and ventilation in classrooms, cooling strategies using water and vegetation, and assessment of buildings against green rating tools. These topics connect directly to the programme Healthy &amp; Net-Zero UII Campus Living Lab.</p></div></article><article class="dcard"><img src="foto/17_wisnu-hendrawan-bayuaji.jpg" alt="Wisnu Hendrawan Bayuaji, S.T., M.A."><div class="in">
+          <h3>Wisnu Hendrawan Bayuaji, S.T., M.A.</h3><a class="em" href="mailto:wisnu.hendrawan@uii.ac.id">wisnu.hendrawan@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.A. (Germany)</div>
+          <p>Wisnu works on regenerative architecture and on lighting and visual engineering. His research examines the relationship between illuminance and students&#x27; learning performance, interior lighting of mosques, colour for wayfinding in airports, lighting for autistic children and visual comfort in libraries. He brings international practice experience with C&amp;A Design Group (Hong Kong/UK) and several design competition wins, including the RSPUI hospital (Rumah Sakit Pendidikan UII, the UII teaching hospital) and Alun-Alun Kidul, the southern royal square of Yogyakarta. As head of the Building Performance and Technology Laboratory he manages the measurement facilities that underpin the research area&#x27;s research. He opens research on daylight and artificial lighting, visual perception and user behaviour, and neuro-architecture, using luminance measurement, lighting simulation and perception experiments, relevant to schools, places of worship, healthcare facilities and inclusive spaces.</p></div></article><article class="dcard"><img src="foto/18_ir-etik-mufida.jpg" alt="Ir. Etik Mufida, M.Eng.  ◆"><div class="in">
+          <h3>Ir. Etik Mufida, M.Eng.  ◆</h3><a class="em" href="mailto:etik.mufida@uii.ac.id">etik.mufida@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Eng. (Fachhochschule Köln, Germany)</div>
+          <p>Etik works in the field of sustainable built environment, with an engineering background from the Fachhochschule Köln (now TH Köln) in Germany, a tradition of applied technical education that emphasises the link between research and practice. In the Building Science, Materials &amp; Sustainable Performance research area she is expected to strengthen the technical and applied dimension, particularly in linking sustainability principles with building technologies that can be implemented. For master&#x27;s students, an applied-engineering perspective of this kind helps translate building performance findings into design recommendations and technical specifications that can actually be built. [Details of research topics, publications and works are to be completed by the lecturer so that this profile is stronger for promotion to prospective students and partners.]</p></div></article><article class="dcard"><img src="foto/19_abdul-robbi-maghzaya.jpg" alt="Abdul Robbi Maghzaya, S.T., M.Sc."><div class="in">
+          <h3>Abdul Robbi Maghzaya, S.T., M.Sc.</h3><a class="em" href="mailto:155120102@uii.ac.id">155120102@uii.ac.id</a>
+          <div class="ed">S.T. (UGM) · M.Sc. (UGM), thesis: structural study of the empyak roof construction of traditional Yogyakarta houses</div>
+          <p>Robbi has worked on building technology and materials since serving as a research assistant on testing earthquake-resistant housing standards after the 2006 Yogyakarta earthquake (funded by GTZ, the German development agency). His master&#x27;s thesis examined the structural value of the empyak roof of the traditional Yogyakarta house. Since then he has tested a range of materials: banana-stem cross-sections as sound-insulating wall panels, twisted bamboo laminate for indoor light quality, bamboo panels filled with activated carbon to absorb air pollution, and bricks made from used glass bottles (Bokabe). He led research on the strength of &#x27;Baumetal&#x27; bamboo joints (2022) and took part in Kedaireka programmes (a national scheme matching universities with industry), Bambooland, Bamboo Scholae and RIMBA: Innovative Modular Bamboo House (2024), as well as a study of floating architecture for flood mitigation in Bulungan, North Kalimantan (2024). He can support master&#x27;s research on bamboo materials and joints, modular housing and 1:1 prototypes ready for commercialisation.</p></div></article><article class="dcard"><img src="foto/20_prof-ar-ir-suparwoko.jpg" alt="Prof. Ar. Ir. Suparwoko, MURP., Ph.D., IAI, IAP"><div class="in">
+          <h3>Prof. Ar. Ir. Suparwoko, MURP., Ph.D., IAI, IAP</h3><a class="em" href="mailto:suparwoko@uii.ac.id">suparwoko@uii.ac.id</a>
+          <div class="ed">Ir. Architecture (UGM) · MURP Urban and Rural Planning (Technical University of Nova Scotia, Canada) · Ph.D. Urban Studies (Victoria University, Australia)</div>
+          <p>Suparwoko is a professor of urban planning and design. His doctoral research at Victoria University built a community-based approach to tourism in Indonesia, published as a book (2012). His latest book, Becoming a Green City (UII Press, 2024), brings together his interests in green open space, urban farming on building envelopes and the use of vacant land for food security. He has also developed prototypes of 24-36 m² low-cost houses made of PVC pipe, light steel and GRC (glass-fibre reinforced cement) boards for low-income households, a knock-down eco-lodge of laminated bamboo with an ijuk (sugar-palm fibre) roof, and a study of climate-adaptive housing with Habitat for Humanity (2025), resulting in two simple patents. His techno-economic analysis of rooftop solar power on mosques was published in Scientific Reports (2022). He supervises master&#x27;s and doctoral research on urban design, affordable housing and community tourism that leads to policy and products.</p></div></article><article class="dcard"><img src="foto/21_ir-hanif-budiman.jpg" alt="Ir. Hanif Budiman, M.T., Ph.D."><div class="in">
+          <h3>Ir. Hanif Budiman, M.T., Ph.D.</h3><a class="em" href="mailto:habudiman@uii.ac.id">habudiman@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.T. (ITB) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turkey)</div>
+          <p>Hanif combines expressive freehand drawing with the study of historic urban landscapes. He has written books on the architecture and landscape of Istanbul, including Mimarlığın İstanbulu (Istanbul of Architecture, 2016), and researches the role of the kraton (royal palace) in the future of Indonesian cities and the cosmological axis of Yogyakarta. His publications with Noor Cholis Idham discuss freehand drawing and architectural expression, including its opportunities in the digital era. His visual sensitivity makes him a strong ambassador of UII Architecture to prospective students. For master&#x27;s and doctoral students he opens research on reading urban landscapes through drawing (drawing as research), the relationship between cosmology and urban structure, and the management of historic urban landscapes, relevant to the Cosmological Axis of Yogyakarta, inscribed as a UNESCO World Heritage Site in 2023. His methods combine observation, analytical sketching and urban history.</p></div></article><article class="dcard"><img src="foto/22_ir-fajriyanto.jpg" alt="Ir. Fajriyanto, M.T."><div class="in">
+          <h3>Ir. Fajriyanto, M.T.</h3><a class="em" href="mailto:fajriyanto@uii.ac.id">fajriyanto@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Fajriyanto researches the eco-architecture of riverbank settlements and their resilience to floods and fires, with study sites along the Gajah Wong and Code rivers in Yogyakarta. He received a JARS research grant for a study in Kampung Jogoyudan (2023), a kampung being a dense, self-built urban neighbourhood, and has written on redesigning riverbank settlements based on eco-architecture. He has also designed a pesantren (Islamic boarding school) for the Al-Jufri Grand Mosque Foundation, combining fieldwork with design practice. He can support master&#x27;s research on informal riverside settlements: mapping flood and fire risk, upgrading strategies without eviction, and participatory design with residents. This topic is at the heart of the programme Anthropocene-Resilient Kampung, which brings architecture together with environmental engineering, civil engineering and agrarian law.</p></div></article><article class="dcard"><div class="nofoto" style="height:230px">PHOTO TO FOLLOW</div><div class="in">
+          <h3>Ir. Muhammad Iftironi, M.L.A.  ◆</h3><span class="em">email to follow</span>
+          <div class="ed">Ir. (UGM) · M.L.A. (Universiti Putra Malaysia)</div>
+          <p>With a master&#x27;s degree in landscape architecture from Universiti Putra Malaysia, Iftironi strengthens the cultural landscape dimension of the Regenerative Urbanism research area. He has presented on the Javanese landscape to a UPM delegation and supervised students who received the Blue Ribbon Award (a student design award). The Javanese cultural landscape, the relationship between spatial order, vegetation, water and meaning, is a field still rarely studied systematically and could become a distinctive strength of UII Architecture. For master&#x27;s students it opens topics on traditional settlement landscapes, historic gardens and open spaces, and green infrastructure based on local wisdom. [Details of research, publications and works are to be completed by the lecturer so that this profile is stronger for promotion.]</p></div></article><article class="dcard"><img src="foto/24_ir-handoyotomo.jpg" alt="Ir. Handoyotomo, M.T.  ◆"><div class="in">
+          <h3>Ir. Handoyotomo, M.T.  ◆</h3><a class="em" href="mailto:handoyotomo@uii.ac.id">handoyotomo@uii.ac.id</a>
+          <div class="ed">Ir. · M.T. (ITB)</div>
+          <p>Handoyotomo brings the perspective of building economics into the design studio, among others through an expert lecture on Designing Buildings with Building Economics in Mind for design studio students. Building economics, life-cycle cost, investment feasibility and design efficiency, is knowledge often overlooked in architectural education, yet it determines whether an idea can be built. In the Regenerative Urbanism, Settlements &amp; Sustainable Real Estate research area, this expertise supports the topics of waqf-based affordable housing (waqf being an Islamic charitable endowment, often of land) and transit-oriented districts. For master&#x27;s students it opens research on cost and feasibility analysis of design, the economic value of green buildings and housing finance models. [Details of research, publications and works are to be completed by the lecturer.]</p></div></article><article class="dcard"><img src="foto/25_yulia-pratiwi.jpg" alt="Yulia Pratiwi, S.T., M.Eng., Ph.D.  ◆"><div class="in">
+          <h3>Yulia Pratiwi, S.T., M.Eng., Ph.D.  ◆</h3><a class="em" href="mailto:yulia.pratiwi@uii.ac.id">yulia.pratiwi@uii.ac.id</a>
+          <div class="ed">S.T. Urban and Regional Planning (UNS) · M.Eng. (UGM) · Ph.D. (Fatih Sultan Mehmet Vakıf University, Turkey)</div>
+          <p>Yulia trained in urban and regional planning and then studied Islamic architecture in its spatial and social context through doctoral research in Turkey. She researches the transformation of public-space functions, mapping the function and accessibility of city walks, the revitalisation of traditional markets such as Pasar Klewer in Surakarta, and traditional Muslim cities. With Noor Cholis Idham she has written on the continuity of the Islamisation of space in Javanese tombs and masjid makam (mosques attached to the graves of revered figures), and on the synchronisation of Hindu-Buddhist spatial concepts in traditional Javanese mosques (JARDS, 2024). She received a best paper award at SNPPT III (an Indonesian national seminar, 2017) and is linked to the University of Nottingham and UIA (International Union of Architects) forums. She opens research on public space and markets, the morphology of Muslim cities and spatial acculturation, combining planning analysis with the history of Islamic architecture.</p></div></article><article class="dcard"><img src="foto/26_agus-setiawan.jpg" alt="Agus Setiawan, S.T., M.Arch."><div class="in">
+          <h3>Agus Setiawan, S.T., M.Arch.</h3><a class="em" href="mailto:215121301@uii.ac.id">215121301@uii.ac.id</a>
+          <div class="ed">S.T., M.Arch. (UGM; best graduate of the UGM engineering master&#x27;s program in 2020)</div>
+          <p>Agus researches real estate and transit-oriented development (TOD), including the typology of TOD around Maguwo railway station, Yogyakarta (ARTEKS, 2020). He graduated as the top master&#x27;s student of the UGM Faculty of Engineering with a perfect GPA of 4.00, is registered with the IAI (Indonesian Institute of Architects) and holds the Greenship Professional credential, and has a portfolio of master plans and DED (Detailed Engineering Design, the construction-document stage) for a number of hospitals, including Aulia Hospital, Prima Husada Hospital and the Surakarta Islamic Hospital. The combination of TOD research and healthcare-facility experience is a strong basis for partnerships with industry and government. He can support master&#x27;s research on transit-district development and land value, healthcare facility planning and the feasibility of sustainable property. As a young researcher he is well placed to pursue a doctorate in real estate and district planning.</p></div></article><article class="dcard"><img src="foto/27_baritoadi-buldan-rayaganda-rito.jpg" alt="Baritoadi Buldan Rayaganda Rito, S.T., M.A."><div class="in">
+          <h3>Baritoadi Buldan Rayaganda Rito, S.T., M.A.</h3><a class="em" href="mailto:baritoadi@uii.ac.id">baritoadi@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.A. Landscape Architecture (Hochschule Anhalt, Germany, 2014)</div>
+          <p>Baritoadi earned a master&#x27;s degree in landscape architecture at Hochschule Anhalt, Germany, on a national excellence scholarship and received the Hellriegel Prize. He works on landscape and urban design, BIM (Building Information Modelling), green building and professional practice. With Noor Cholis Idham he has written on landscape design in heritage contexts (the case of the coal storage facilities of Emmahaven Port, Sawahlunto, West Sumatra) and a SpringerVS book chapter (2020) on informal settlements along the Code River, and has taken part in master plans for Alun-alun Prembun (a town square in Kebumen), Silo Park in Sawahlunto and slum upgrading in Magelang. He also researches constructed wetlands for public-space landscapes. He can support master&#x27;s research on heritage and post-industrial landscapes, urban green-blue infrastructure and riverside settlement landscapes, a field growing quickly with the need for urban climate adaptation.</p></div></article><article class="dcard"><img src="foto/28_prof-dr-ing-ir-ilya-fadjar-maharika.jpg" alt="Prof. Dr.-Ing. Ir. Ilya Fadjar Maharika, M.A."><div class="in">
+          <h3>Prof. Dr.-Ing. Ir. Ilya Fadjar Maharika, M.A.</h3><a class="em" href="mailto:maharika@uii.ac.id">maharika@uii.ac.id</a>
+          <div class="ed">Ir. Architecture (UGM, 1993) · M.A. Architecture (University of York, UK, 1999) · Dr.-Ing. Architectural and Urban Theory (Universität Kassel, Germany, 2006)</div>
+          <p>Ilya researches architectural and urban theory, especially the formation of desakota space (the mixed rural-urban regions typical of Java, from desa &#x27;village&#x27; and kota &#x27;city&#x27;) and the regeneration of urban-rural areas. His research includes Internet of Things-based environmental data infrastructure for an informal kampung (urban neighbourhood), funded by DRPM (the national research directorate, 2017-2019); a Living Lab with the State University of New York at Buffalo; permaculture-based riverbank renaturalisation in Kampung Terban; a resilient desakota regeneration model (DRPM, 2022-2024); and a BIM readiness model for architectural education. His books, Umranisme (2018; from the Arabic &#x27;umran, civilisation and the built environment), Open Design (2017) and Manifesto of Indonesian Anthropocene Architecture (2024), offer original frameworks. He coordinated the Erasmus+ iHiLEAD consortium, co-drafted the SKKNI (Indonesian National Work Competency Standard) for BIM, and serves as secretary of the accreditation council of LAMDEPILAR (the Indonesian accreditation agency for design, planning and environmental-architecture programmes). He supervises research on architectural theory, desakota regeneration, participatory technology and architectural pedagogy.</p></div></article><article class="dcard"><img src="foto/29_ir-wiryono-raharjo.jpg" alt="Ir. Wiryono Raharjo, M.Arch., Ph.D."><div class="in">
+          <h3>Ir. Wiryono Raharjo, M.Arch., Ph.D.</h3><a class="em" href="mailto:raharjo@uii.ac.id">raharjo@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.Arch. (Technical University of Nova Scotia, Canada) · Ph.D. (University of Melbourne, Australia, 2010)</div>
+          <p>Wiryono is an expert in pro-poor architecture and informal urbanism. His doctoral thesis at the University of Melbourne addressed tenure stabilisation in informal settlements, and his writings with Kim Dovey, Becoming Prosperous: Informal Urbanism in Yogyakarta (Routledge, 2010) and Teaching Informal Urbanism (Journal of Architectural Education, 2013), are widely cited. He received the University of Melbourne Dean&#x27;s Prize and a Ford Foundation ASIA Fellows grant, served as UII Vice-Rector for Partnership and Entrepreneurship (2018-2022), and in 2026 was selected for an EU-funded Marie Skłodowska-Curie Actions (MSCA) ODD-EA research stay at the Cracow University of Economics, Poland. He supervises master&#x27;s and doctoral research on how the urban poor build and defend their living space: informal tenure and ownership, kampung improvement (upgrading of dense self-built neighbourhoods), affordable housing and bottom-up urban resilience. His approach combines spatial ethnography, mapping and policy analysis, and is highly relevant to the programme Anthropocene-Resilient Kampung.</p></div></article><article class="dcard"><img src="foto/30_dr-ir-arif-wismadi.jpg" alt="Dr. Ir. Arif Wismadi, M.Sc."><div class="in">
+          <h3>Dr. Ir. Arif Wismadi, M.Sc.</h3><a class="em" href="mailto:wismadi@uii.ac.id">wismadi@uii.ac.id</a>
+          <div class="ed">B.Arch. and Planning (UGM, 1992) · M.Sc. Geo-Information Management (ITC, Netherlands, 2003) · Ph.D. Urban and Regional Planning and Geo-Information (ITC, University of Twente, 2015)</div>
+          <p>Arif is an urban and regional planner with more than thirty years&#x27; experience in infrastructure and public-facility policy. His doctoral research at ITC, University of Twente, developed equity-based resource allocation for infrastructure development, including a spatial and social equity index presented at the IAMG conference at Stanford (International Association for Mathematical Geosciences, 2009). He has contributed to reforms in transport, logistics, postal services and telecommunications with the World Bank, ADB (Asian Development Bank), USAID, ITU (International Telecommunication Union), ASEAN and UK PACT, and to the Integrated Regional Climate Lab North Jakarta with the University of Duisburg-Essen (2020-2021). He is an internationally certified Level 3 TRIZ practitioner (a systematic method for inventive problem solving) and led the Erasmus+ GITA and ANGEL programmes on green entrepreneurship. He supervises research on infrastructure and public-facility planning, geo-information modelling, spatial justice and systematic innovation.</p></div></article><article class="dcard"><img src="foto/31_syarifah-ismailiyah-al-athas.jpg" alt="Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D."><div class="in">
+          <h3>Syarifah Ismailiyah Al Athas, S.T., M.T., Ph.D.</h3><a class="em" href="mailto:syarifah.alathas@uii.ac.id">syarifah.alathas@uii.ac.id</a>
+          <div class="ed">S.T., M.T. (ITB) · Ph.D. Computational Architecture (University of Florida, United States)</div>
+          <p>Syarifah completed a doctorate in computational architecture at the University of Florida, USA. She works on BIM (Building Information Modelling) for sustainability, parametric thermal optimisation of a bimetal material module for green buildings (2019), form-based codes (rules regulating urban form rather than land use) in parametric modelling for heritage areas (UIA Seoul, 2017), and a BIM adoption model for architectural education (2020). She has also co-authored work on design grammar and pattern language for desakota urbanism (the mixed rural-urban regions of Java; UIA World Congress Copenhagen, 2023). With experience from a CAADRIA (Computer-Aided Architectural Design Research in Asia) workshop in Melbourne to doctoral training in the US, she now leads the research area&#x27;s computational capacity. She supervises research on computational and generative design, rule-based modelling (shape grammar, form-based code), and the integration of BIM and performance simulation in the design process.</p></div></article><article class="dcard"><img src="foto/32_ir-hastuti-saptorini.jpg" alt="Ir. Hastuti Saptorini, M.A."><div class="in">
+          <h3>Ir. Hastuti Saptorini, M.A.</h3><a class="em" href="mailto:hastuti.saptorini@uii.ac.id">hastuti.saptorini@uii.ac.id</a>
+          <div class="ed">Ir. (UGM) · M.A. Housing Studies (University of Newcastle upon Tyne, UK)</div>
+          <p>Hastuti has taught since 1988 and has worked on housing studies since her master&#x27;s degree at the University of Newcastle upon Tyne. Her research covers placemaking in Yogyakarta&#x27;s riverside settlements (MATEC, 2019), balanced housing development in Yogyakarta, housing affordability, occupant behaviour, biophilic design (SHS Web of Conferences, 2018) and children&#x27;s play spaces. She received a second-best paper award (2016) and second prize in a spatial planning competition. Her long experience makes her an important mentor for young lecturers in community-based research. She can support master&#x27;s research on how residents create and care for places in their neighbourhoods, housing policy and affordability, and child-friendly design, using behavioural observation, interviews and participatory mapping.</p></div></article><article class="dcard"><img src="foto/33_ir-rini-darmawati.jpg" alt="Ir. Rini Darmawati, M.T."><div class="in">
+          <h3>Ir. Rini Darmawati, M.T.</h3><a class="em" href="mailto:rini.darmawati@uii.ac.id">rini.darmawati@uii.ac.id</a>
+          <div class="ed">Ir., M.T. (UGM)</div>
+          <p>Rini has taught since 1987 and works on the relationship between human behaviour and the built environment. Her research covers children&#x27;s perceptions of play in neighbourhood public spaces (2018), perceptions of green open space as a therapeutic medium for older people (2018), pedestrian comfort, and the role of community-based waste management networks (2021). She also designed partitions for the Sekar Sari early-childhood education centre (2023). For master&#x27;s students this field opens research on inclusive design across ages: how space supports children&#x27;s development, the health and independence of older people, and pedestrian safety and comfort. Her approach, behavioural observation, perception surveys and post-occupancy evaluation, underpins the topic Inclusive Design &amp; the Right to the City, developed with experts in disability law and psychology.</p></div></article><article class="dcard"><img src="foto/34_m-galieh-gunagama.jpg" alt="M. Galieh Gunagama, S.T., M.Sc."><div class="in">
+          <h3>M. Galieh Gunagama, S.T., M.Sc.</h3><a class="em" href="mailto:galieh.gunagama@uii.ac.id">galieh.gunagama@uii.ac.id</a>
+          <div class="ed">B.Arch. (UII, 2009) · M.Sc. Architecture and Tourism Planning (UGM, 2014) · Doctoral program in Architecture (UAJY, since 2025)</div>
+          <p>Galieh works on digital architecture, experimental and computational design, placemaking and tourism planning. His doctoral dissertation at Universitas Atma Jaya Yogyakarta models emergent placemaking dynamics at Alun-Alun Kidul, the southern royal square of Yogyakarta, using agent-based modelling, quantifying qualitative place attributes together with their historical and mythological value. He has written on sentiment analysis of user-generated content for digital placemaking along the Cosmological Axis of Yogyakarta (2025), AI-generated client simulations and teaching AI in architectural education (2025-2026), and a blockchain framework for authorship integrity in design work (2026). In 2026 he completed a research secondment at Széchenyi István University, Hungary, under the Horizon Europe project ODDEA. He headed the Form and Place Making Laboratory (2020-2025). He can support master&#x27;s research on spatial behaviour simulation, digital placemaking and AI in the design process.</p></div></article><article class="dcard"><img src="foto/35_ariadi-susanto.jpg" alt="Ariadi Susanto, S.T., M.T."><div class="in">
+          <h3>Ariadi Susanto, S.T., M.T.</h3><a class="em" href="mailto:ariadi@uii.ac.id">ariadi@uii.ac.id</a>
+          <div class="ed">S.T. (UII) · M.T. (Universitas Katolik Parahyangan)</div>
+          <p>Ariadi is an architect registered with the IAI (Indonesian Institute of Architects) who works on digital architecture, BIM (Building Information Modelling) and parametric design, and is a member of the BIM Center of Excellence at UII. He co-authored a BIM adoption model for architectural education (Journal of Design and Built Environment, 2020) and has studied the character of night-time architecture along Jalan Letjen Soeprapto in the Old Town of Semarang (JARDS, 2019). His experience leading hospital, campus, housing and landscape projects (2010-2022) gives him first-hand understanding of how BIM is used on real projects. He can support master&#x27;s research on BIM implementation in practice and education, parametric design automation, and the night-time visual experience of cities. As a young researcher he has the potential to pursue a doctorate in digital construction, a field in fast-growing demand in Indonesia&#x27;s architecture industry.</p></div></article><article class="dcard"><img src="foto/36_stefy-prasasti-anggraini.jpg" alt="Stefy Prasasti Anggraini, S.T., M.Arch."><div class="in">
+          <h3>Stefy Prasasti Anggraini, S.T., M.Arch.</h3><a class="em" href="mailto:stefy.prasasti.anggraini@uii.ac.id">stefy.prasasti.anggraini@uii.ac.id</a>
+          <div class="ed">B.Arch. and Architect Professional (UII) · Master&#x27;s (UGM)</div>
+          <p>Stefy works on placemaking and urban design. Her research includes virtual public spaces emerging in sketching communities and the revitalisation of the Chinese-Indonesian settlement of Lasem, Central Java (with Laretna Adishakti, 2018). She has been part of the tourism master plan team for Sombori Island, a survey team for the RTBL (Rencana Tata Bangunan dan Lingkungan, the Indonesian building and environmental design plan) of Kotabaru, and has designed houses in Lasem and Yogyakarta; she was also a top-ten finalist in the GBCI (Green Building Council Indonesia) public toilet design competition (2017). She can support master&#x27;s research on how communities, including online communities, shape a sense of place, community-based revitalisation of historic areas, and tourism-area planning. The field connects research area K5 with K1 and K4 and suits students interested in participatory approaches to urban design.</p></div></article><article class="dcard"><img src="foto/37_faiz-hamdi-suprahman.jpg" alt="Faiz Hamdi Suprahman, S.T., M.A."><div class="in">
+          <h3>Faiz Hamdi Suprahman, S.T., M.A.</h3><a class="em" href="mailto:faizsuprahman@uii.ac.id">faizsuprahman@uii.ac.id</a>
+          <div class="ed">S.T. (Universitas Sebelas Maret, 2011) · M.A. Architecture (China Academy of Art, China, 2020)</div>
+          <p>Faiz completed his master&#x27;s degree at the China Academy of Art under Pritzker Prize laureate Wang Shu, and received the Silver Medal of the Lin Fengmian Award for his final project, Intermediaries -- Quzhou Community Center (2020). His research examines the role of artificial intelligence in the architectural design process and AI-based teaching of design thinking (2025--2026), the embodied energy of a rammed earth wall prototype (2022), and the spatial atmosphere of the Nur Andakara Mosque based on building performance (2025). He has taken part in the Bamboo Scholae bamboo teaching factory and in designing buildings for the Pandanaran pesantren (Islamic boarding school), and mentored students to first prize in the Bamboo Competition in Guangzhou (2024) and the top five of the Daikin Award (2025). He can support master&#x27;s research on experimental design, earth and bamboo materials, and AI in the design process.</p></div></article></div></div></section></main><main class="page" data-p="laboratorium"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / Laboratories</div>
+  <h1 class="disp">Laboratories</h1>
+  <p>Four laboratories support studios, final projects, and faculty research. Content is taken from the current architecture site.</p>
+</div></div>
+<section><div class="wrap"><div class="labs"><article class="lab"><span class="mono">LRRR</span><h3>Laboratory of Form and Place Making</h3><p>Studies history, culture, human behaviour, aesthetics, and form in architecture. Provides a 24-hour studio, work documentation equipment, a student repository, mapping drones, and a laser cutter. Supports Design Studio 1, Architectural Design Studio 1, and the theory of spatial design.</p></article><article class="lab"><span class="mono">LTKB</span><h3>Laboratory of Building Performance and Technology</h3><p>Researches building performance across energy, comfort, health, and safety. Works with design testing, computer simulation, sensor networks, and field measurement, at building and neighbourhood scale.</p></article><article class="lab"><span class="mono">LPAP</span><h3>Laboratory of Architectural Modeling and Urbanism</h3><p>Supports CAAD and BIM learning, performance simulation, and data literacy. Equipment includes a laser cutter, CNC milling, 3D printers and scanners, and a drone camera. Supports BIM courses, Design Studio 3, and Integrated Project Delivery.</p></article><article class="lab"><span class="mono">LKBA</span><h3>Laboratory of Architectural Communication and Business</h3><p>Develops design communication and business understanding for architectural practice, from portfolio presentation to professional practice preparation.</p></article></div>
+  <p class="yearnote" style="margin-top:20px">Photographs of laboratory activities await material from the lab managers and are temporarily left blank.</p>
+</div></section></main><main class="page" data-p="layanan-studio"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / Studio services</div>
+  <h1 class="disp">Studio services</h1>
+  <p>Workspaces for architecture students, from fixed studios to design consultation for the public.</p>
+</div></div>
+<section><div class="wrap"><div class="labs"><article class="lab"><h3>Fixed studio</h3><p>Every student receives a fixed workspace from the third semester, from pre-fixed studio to the final project studio, including the professional program.</p></article><article class="lab"><h3>24-hour studio</h3><p>Studio space is available outside class hours, including for coursework in other subjects.</p></article><article class="lab"><h3>Workshop station</h3><p>Equipment for scale models, material testing, and building technology research.</p></article><article class="lab"><h3>Design consultation</h3><p>Design consultation for the public, carried out with lecturers and students.</p></article></div>
+  <p class="yearnote" style="margin-top:20px">Services for the professional and master programs follow in the next stage.</p>
+</div></section></main><main class="page" data-p="tentang"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / About</div>
+  <h1 class="disp">About the department</h1>
+  <p>A short profile, historical milestones, and a vision statement still awaiting revision.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="labs">
+    <article class="lab"><span class="mono">Profile</span>
+      <h3>Established in 1987</h3>
+      <p>The architecture program opened on 9 November 1987 and has occupied the integrated UII campus on Jalan Kaliurang KM 14.5, Sleman, since 1994. It runs three programs, bachelor, architect professional, and master, holds the Excellent grade from BAN-PT, and KAAB international accreditation for the bachelor and professional programs. Since 2026 it sits under the Faculty of Engineering, Design, and Innovation.</p></article>
+    <article class="lab"><span class="mono">History</span>
+      <h3>Four milestones</h3>
+      <p>1987 the program opened. 1994 it moved to the integrated campus. 2012 the architect professional program began. 2020 Excellent accreditation for the bachelor and professional programs, plus six-year KAAB accreditation.</p></article>
+  </div>
+  <div class="labs" style="margin-top:16px">
+    <article class="lab"><span class="mono">Vision</span><h3>Awaiting the official statement</h3>
+      <p>The current vision statement is not yet available in the department files. This page will be filled once the official text is approved, rather than drafted here.</p></article>
+    <article class="lab"><span class="mono">Mission</span><h3>Awaiting the official statement</h3>
+      <p>Mission points are drafted together with the vision. Until then, this page states the position plainly.</p></article>
+  </div>
+</div></section></main><main class="page" data-p="kabar"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / News</div>
+  <h1 class="disp">Department news</h1>
+  <p>Ten items since September 2026, when the faculty leadership changed. Sources are the official UII and FTDI channels and press coverage.</p>
+</div></div>
+<section><div class="wrap"><div class="newslist"><a class="nrow" href="https://ftdi.uii.ac.id/blog/ftdi-uii-raih-gold-gerakan-genting/" target="_blank" rel="noopener">
+      <div class="d">28 November 2026</div><div><h3>FTDI UII receives Gold for its role in the GENTING stunting prevention program.</h3><p>Gold recognition as a university partner in the national stunting prevention program.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/inbound-student-mobility-ftdi-uii-rotterdam-2026/" target="_blank" rel="noopener">
+      <div class="d">22 November 2026</div><div><h3>Inbound Student Mobility 2026 with Rotterdam University</h3><p>Rotterdam students studied Yogyakarta&#x27;s infrastructure, architecture, and culture with our students and lecturers.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/sekar-berpuisi-2026-arsitektur-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="d">14 November 2026</div><div><h3>Sekar Berpuisi 2026 at Ledok Sambi</h3><p>Architecture students staged poetry and art exploration in the Ledok Sambi landscape, Sleman.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/kuliah-umum-desain-regeneratif-ftdi-uii/" target="_blank" rel="noopener">
+      <div class="d">4 November 2026</div><div><h3>Public lecture on regenerative design, Master of Architecture</h3><p>The Master of Architecture hosted a Universitas Brawijaya expert on tropical architecture and Nusantara local knowledge.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/arsitektur-ftdi-uii-juara-3-archiweek-4-0/" target="_blank" rel="noopener">
+      <div class="d">31 October 2026</div><div><h3>Third place at Archiweek 4.0, Multimedia Nusantara University</h3><p>An architecture student team designed an innovative community space and took third place in the national competition.</p>
+      <span class="src">FTDI UII</span></div></a><a class="nrow" href="https://www.uii.ac.id/uii-gelar-architectural-blue-ribbon-award-xvi-apresiasi-34-karya-terbaik-mahasiswa-arsitektur/" target="_blank" rel="noopener">
+      <div class="d">28 September 2026</div><div><h3>ABRA XVI, 34 best works by architecture students</h3><p>The 16th Architectural Blue Ribbon Award was held at the National Industrial Design Centre, open to the public until 6 October 2026.</p>
+      <span class="src">UII</span></div></a><a class="nrow" href="https://cilacs.uii.ac.id/category/berita-kegiatan/" target="_blank" rel="noopener">
+      <div class="d">19 September 2026</div><div><h3>CEPT, 92 architecture students take the English assessment</h3><p>An English assessment for regular and international class students, also used to select the International Program.</p>
+      <span class="src">CILACS UII</span></div></a><a class="nrow" href="https://rri.co.id/yogyakarta/iptek/2741774/sakapari-ke-18-soroti-bisnis-arsitektur-masa-depan-era-value-based-approach" target="_blank" rel="noopener">
+      <div class="d">19 September 2026</div><div><h3>The 18th SAKAPARI on the future business of architecture</h3><p>The annual seminar and exhibition with partner universities took the theme The Challenge of Future Architecture Business. 66 papers were accepted and 23 works exhibited.</p>
+      <span class="src">RRI Yogyakarta</span></div></a><a class="nrow" href="https://beritabernas.com/arsitek-perlu-beradaptasi-dengan-transformasi-teknologi-eksponensial/" target="_blank" rel="noopener">
+      <div class="d">18 September 2026</div><div><h3>The transformation of FTSP into FTDI</h3><p>The Faculty of Civil Engineering and Planning formally became the Faculty of Engineering, Design, and Innovation.</p>
+      <span class="src">Berita Bernas</span></div></a><a class="nrow" href="https://ftdi.uii.ac.id/blog/ftdi-uii-sambut-535-mahasiswa-baru-teguhkan-komitmen-membangun-masa-depan-berkelanjutan/" target="_blank" rel="noopener">
+      <div class="d">2 September 2026</div><div><h3>102 new architecture students, part of 535 at FTDI</h3><p>Admission for the 2026/2027 academic year, comprising 95 regular students and seven international class students.</p>
+      <span class="src">FTDI UII</span></div></a></div></div></section></main><main class="page" data-p="kontak"><div class="phead"><div class="wrap">
+  <div class="cr"><a href="#beranda" data-go="beranda">Home</a> / Contact</div>
+  <h1 class="disp">Contact and location</h1>
+  <p>Address, email, and official channels of the department.</p>
+</div></div>
+<section><div class="wrap"><div class="labs">
+  <article class="lab"><span class="mono">Address</span>
+    <h3>Mohammad Natsir Building, first floor</h3>
+    <p>Program Studi Arsitektur<br>Fakultas Teknik Desain Inovasi, Universitas Islam Indonesia<br>Jalan Kaliurang KM 14,5, Sleman, Yogyakarta 55584</p>
+    <p style="margin-top:10px">Telepon +62 274 896440 ext. 3238<br>Faksimile +62 274 895330<br><a href="mailto:architecture@uii.ac.id">architecture@uii.ac.id</a></p>
+  </article>
+  <article class="lab"><span class="mono">Official channels</span>
+    <h3>Follow studio life</h3>
+    <p>Instagram <a href="https://www.instagram.com/architecture.uii/" target="_blank" rel="noopener">@architecture.uii</a><br>
+       Facebook <a href="https://www.facebook.com/arsitekturuii/" target="_blank" rel="noopener">arsitekturuii</a><br>
+       YouTube <a href="https://www.youtube.com/@uiiyogyakarta" target="_blank" rel="noopener">UII Yogyakarta</a></p>
+    <p style="margin-top:10px"><a href="https://maps.google.com/?q=Universitas+Islam+Indonesia+Kaliurang" target="_blank" rel="noopener">Open campus map</a></p>
+  </article>
+</div>
+<p class="yearnote" style="margin-top:20px">Service hours and contact persons will follow from the secretariat.</p>
+</div></section></main><main class="page" data-p="segera">
+<div class="uc">
+  <figure class="ucfig"><img src="foto/situs_studio_maket.jpg" alt="Models and working drawings in the final studio">
+    <figcaption>The final studio, where models and working drawings come together.</figcaption></figure>
+  <div class="ucbody">
+    <h1>This page is being prepared</h1>
+    <p>This section is not open yet. Its content is being prepared with the department, so there is nothing to read here yet. Pages that are ready can still be opened from the menu above.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Enroll now</a>
+  </div>
+</div>
+</main><footer><div class="wrap"><div class="cols">
+  <div><b>Department of Architecture</b>
+    <p>Faculty of Engineering, Design, and Innovation<br>Universitas Islam Indonesia<br>Jalan Kaliurang KM 14.5, Sleman</p></div>
+  <div><b>Pages</b><p><a href="#beranda" data-go="beranda">Home</a><a href="#pimpinan" data-go="pimpinan">Leadership</a><a href="#dosen" data-go="dosen">Faculty</a><a href="#laboratorium" data-go="laboratorium">Laboratories</a><a href="#akademik" data-go="akademik">Academic</a><a href="#tentang" data-go="tentang">About</a><a href="#kabar" data-go="kabar">News</a><a href="#kontak" data-go="kontak">Contact</a><a href="#fasilitas" data-go="fasilitas">Facilities</a><a href="#riset" data-go="riset">Research and publications</a><a href="#kerjasama" data-go="kerjasama">Partnerships</a><a href="#layanan-studio" data-go="layanan-studio">Studio services</a><a href="#kurikulum" data-go="kurikulum">Curriculum and credits</a><a href="#layanan-mahasiswa" data-go="layanan-mahasiswa">Student services</a><a href="#beasiswa" data-go="beasiswa">Scholarships</a><a href="#akreditasi" data-go="akreditasi">Accreditation</a><a href="#alumni" data-go="alumni">Alumni</a></p></div>
+</div>
+<p class="cp">© 2026 Department of Architecture, Universitas Islam Indonesia.</p>
+</div></footer><div class="pop" id="pop-en" hidden>
+  <div class="popbox" role="dialog" aria-modal="true" aria-labelledby="popt-en">
+    <button class="popx" aria-label="Close">&times;</button>
+    <div class="mono">Admission 2026/2027</div>
+    <h3 id="popt-en">Still deciding? Start at the admissions office.</h3>
+    <p>Registration, selection dates, and official fees are handled by UII Admissions. This site explains the program and studio life, without repeating fee figures.</p>
+    <a class="btn" href="https://pmb.uii.ac.id" target="_blank" rel="noopener">Enroll now <span aria-hidden="true">&#8599;</span></a>
+    <button class="later">Maybe later</button>
+  </div>
+</div></div>
+<script>
+const LS='prodi-lang';
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem(LS)||'id';
+function show(p){
+  if(!document.querySelector('#lang-'+lang+' .page[data-p="'+p+'"]')) p='segera';
+  document.querySelectorAll('.page').forEach(function(el){
+    var own=el.closest('.lang-wrap').id==='lang-'+lang;
+    el.classList.toggle('on', own && el.dataset.p===p);
+  });
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    if(a.dataset.go===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  history.replaceState(null,'','#'+p); window.scrollTo(0,0);
+}
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  document.title = l==='en' ? 'Architecture UII | Department of Architecture' : 'Arsitektur UII | Program Studi Arsitektur';
+  document.querySelectorAll('.lang-wrap').forEach(function(w){w.classList.toggle('on', w.id==='lang-'+l);});
+  document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.l===l));});
+  try{localStorage.setItem(LS,l);}catch(e){}
+  show(location.hash.slice(1)||'beranda');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-l]'); if(b){setLang(b.dataset.l); return;}
+  var a=e.target.closest('[data-go]'); if(a){e.preventDefault(); show(a.dataset.go);}
+});
+document.querySelectorAll('.rot').forEach(function(rot){
+  var items=[].slice.call(rot.querySelectorAll('.rl'));
+  var dots=[].slice.call(rot.closest('.page').querySelectorAll('.dots span'));
+  var i=0, timer=null, stop=false;
+  function go(n){
+    items[i].classList.remove('on'); if(dots[i]) dots[i].classList.remove('on');
+    i=(n+items.length)%items.length;
+    items[i].classList.add('on'); if(dots[i]) dots[i].classList.add('on');
+  }
+  function tick(){if(!stop) go(i+1);}
+  function start(){if(!stop && !timer) timer=setInterval(tick,6000);}
+  function halt(){clearInterval(timer); timer=null;}
+  rot.addEventListener('mouseenter',halt); rot.addEventListener('mouseleave',start);
+  rot.addEventListener('touchstart',halt,{passive:true});
+  document.addEventListener('visibilitychange',function(){document.hidden?halt():start();});
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){stop=true;} else {start();}
+});
+function popNow(){return document.querySelector('#lang-'+lang+' .pop');}
+function shutPop(){
+  document.querySelectorAll('.pop').forEach(function(p){p.hidden=true;});
+  try{sessionStorage.setItem('pop','1');}catch(e){}
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('.popx')||e.target.closest('.pop .later')||e.target.classList.contains('pop')){shutPop();}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shutPop();});
+try{
+  if(!sessionStorage.getItem('pop')) setTimeout(function(){
+    var p=popNow();
+    if(p){p.hidden=false; var b=p.querySelector('.btn'); if(b)b.focus();}
+  },14000);
+}catch(e){}
+setLang(lang);
+window.addEventListener('load',function(){show(location.hash.slice(1)||'beranda');});
+</script></body></html>
